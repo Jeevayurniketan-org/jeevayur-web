@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Sparkles, ChevronDown, ChevronUp } from 'lucide-react';
+import { ChevronDown, ChevronUp } from 'lucide-react';
 import { ServiceCard } from '../ServiceCard';
 import { useTreatments } from '../../hooks/useTreatments';
 import {
@@ -27,13 +27,6 @@ export const ServicesSection: React.FC = React.memo(() => {
         whileInView="visible"
         viewport={standardViewport}
       >
-        <motion.div className="services-header__badge-wrap" variants={fadeUpVariants}>
-          <span className="services-header__pill">
-            <Sparkles size={13} className="services-header__sparkle" />
-            <span>HEALTHCARE CATEGORIES</span>
-          </span>
-        </motion.div>
-
         <motion.h2 className="section-title" variants={fadeUpVariants}>
           Ayurvedic Clinical Services
         </motion.h2>

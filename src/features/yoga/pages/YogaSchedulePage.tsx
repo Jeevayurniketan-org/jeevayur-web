@@ -1,5 +1,6 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { motion } from 'framer-motion';
 import {
   Video,
   MapPin,
@@ -12,9 +13,9 @@ import {
 } from 'lucide-react';
 import { useYogaSchedule } from '../hooks/useYogaSchedule';
 import { YogaProgramImageCard } from '../components/YogaProgramImageCard';
-import { YogaProgramDetailsCard } from '../components/YogaProgramDetailsCard';
 import { YogaBookingCard } from '../components/YogaBookingCard';
 import { YogaTimetableCardSkeleton } from '../components/YogaScheduleSkeleton';
+import { TreatmentCardSkeleton } from '@/features/services/components/TreatmentCardSkeleton';
 import { YOGAATHMA_DATA } from '../data/yogaathmaData';
 import { CLINIC_CONTACT } from '@/shared/config/clinicContact';
 import { galleryService } from '@/features/gallery/services/galleryService';
@@ -47,21 +48,21 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
 
   const [activeDay, setActiveDay] = useState<DayOfWeek>('Monday');
   const [activeFormat, setActiveFormat] = useState<YogaFormat | 'all'>('all');
-  const [programs, setPrograms] = useState<YogaProgram[]>([]);
   const [activeProgramFilter, setActiveProgramFilter] = useState<string>('all');
   const [selectedProgramId, setSelectedProgramId] = useState<string>('');
   const yogaGridRef = useRef<HTMLDivElement>(null);
   const yogaCols = useGridColumns(yogaGridRef, 4);
+  const queryClient = useQueryClient();
 
   const { hero } = YOGAATHMA_DATA;
 
-  useEffect(() => {
-    let mounted = true;
-    const loadPrograms = async () => {
+  const { data: programs = [], isLoading: isProgramsLoading } = useQuery<YogaProgram[]>({
+    queryKey: ['yoga', 'programs'],
+    queryFn: async () => {
       try {
         const galleryResult = await galleryService.getItems('yoga');
-        if (mounted && galleryResult.items.length > 0) {
-          const mapped: YogaProgram[] = galleryResult.items.map((item, index) => ({
+        if (galleryResult.items.length > 0) {
+          return galleryResult.items.map((item, index) => ({
             id: item.id,
             number: String(index + 1).padStart(2, '0'),
             title: item.title,
@@ -76,27 +77,18 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
             format: '',
             duration: '',
           }));
-          setPrograms(mapped);
-          setSelectedProgramId((prev) => {
-            return mapped.some((p) => p.id === prev) ? prev : (mapped[0]?.id || '');
-          });
-          return;
         }
       } catch {
       }
-      if (mounted) {
-        setPrograms([]);
-        setSelectedProgramId('');
-      }
-    };
+      return [];
+    },
+  });
 
-    loadPrograms();
-    const unsubscribe = galleryService.subscribe(loadPrograms);
-    return () => {
-      mounted = false;
-      unsubscribe();
-    };
-  }, []);
+  useEffect(() => {
+    return galleryService.subscribe(() => {
+      queryClient.invalidateQueries({ queryKey: ['yoga', 'programs'] });
+    });
+  }, [queryClient]);
 
   const whatsappHeroUrl = CLINIC_CONTACT.getWhatsappUrl(hero.whatsappMessage);
 
@@ -126,18 +118,6 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
       }
     }
   }, [filteredPrograms, selectedProgramId]);
-
-  const activeProgram = useMemo(() => {
-    return filteredPrograms.find((p) => p.id === selectedProgramId) || filteredPrograms[0] || null;
-  }, [filteredPrograms, selectedProgramId]);
-
-  const handleSelectProgram = (program: YogaProgram) => {
-    setSelectedProgramId(program.id);
-    const element = document.getElementById('yoga-program-details');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
 
   const dayCounts = useMemo(() => {
     const counts: Record<string, number> = {};
@@ -219,7 +199,11 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
               </p>
             </div>
 
-            {programs.length === 0 ? (
+            {isProgramsLoading ? (
+              <div className="yoga-programs-grid" role="status" aria-label="Loading yoga programs">
+                <TreatmentCardSkeleton />
+              </div>
+            ) : programs.length === 0 ? (
               <div className="yoga-empty-state-large">
                 <Leaf size={48} className="yoga-empty-icon-large" />
                 <h3 className="yoga-empty-title-large">No Yoga Programs Available</h3>
@@ -274,40 +258,13 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
                       >
                         <YogaProgramImageCard
                           program={program}
-                          isSelected={activeProgram?.id === program.id}
-                          onSelect={() => handleSelectProgram(program)}
+                          isSelected={false}
+                          onSelect={() => {}}
                         />
                       </motion.div>
                     );
                   })}
                 </motion.div>
-
-                {activeProgram && (
-                  <div id="yoga-program-details" className="yoga-program-details-wrap">
-                    <div className="yoga-section-header text-center">
-                      <h2 className="yoga-section-heading">Program Details</h2>
-                      <p className="yoga-section-desc">
-                        Full curriculum, therapeutic focus, and reservation options.
-                      </p>
-                    </div>
-
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={activeProgram.id}
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -12 }}
-                        transition={{ duration: 0.22 }}
-                      >
-                        <YogaProgramDetailsCard
-                          program={activeProgram}
-                          programs={filteredPrograms}
-                          onSelectProgram={handleSelectProgram}
-                        />
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
-                )}
               </>
             )}
           </div>
@@ -372,7 +329,9 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
               </div>
             ) : filteredSessions.length === 0 ? (
               <div className="yoga-schedule-empty">
-                <Inbox size={32} className="text-accent-gold" />
+                <div className="yoga-schedule-empty-icon">
+                  <Inbox size={26} />
+                </div>
                 <h4>No Scheduled Sessions on {activeDay}</h4>
                 <p>
                   No classes scheduled for {activeDay} in this format. Try selecting another day or contact our desk for private sessions.

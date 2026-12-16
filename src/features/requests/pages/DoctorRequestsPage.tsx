@@ -6,6 +6,7 @@ import {
   Check,
 } from 'lucide-react';
 import { Card } from '@/shared/ui/card';
+import { Pagination } from '@/shared/components/Pagination';
 import {
   DoctorSearchFilterStrip,
   type FilterSelectConfig,
@@ -35,12 +36,21 @@ export const DoctorRequestsPage: React.FC = React.memo(() => {
     return () => clearTimeout(timer);
   }, [localSearch]);
 
+  const PAGE_SIZE = 10;
+  const [currentPage, setCurrentPage] = useState(1);
+
   const queryParams = useMemo(() => ({
     status: activeFilter === 'All' ? undefined : activeFilter.toLowerCase(),
     service: selectedService === 'All' ? undefined : selectedService,
     mode: selectedMode === 'All' ? undefined : selectedMode,
     search: debouncedSearch.trim() || undefined,
-  }), [activeFilter, selectedService, selectedMode, debouncedSearch]);
+    page: currentPage,
+    limit: PAGE_SIZE,
+  }), [activeFilter, selectedService, selectedMode, debouncedSearch, currentPage]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeFilter, selectedService, selectedMode, debouncedSearch]);
 
   const {
     requests,
@@ -237,11 +247,13 @@ export const DoctorRequestsPage: React.FC = React.memo(() => {
           {loading ? (
             <RequestCardSkeleton />
           ) : filteredRequests.length > 0 ? (
-            filteredRequests.map((request, index) => (
+            filteredRequests
+              .slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
+              .map((request, index) => (
               <RequestCard
                 key={request.id}
                 request={request}
-                index={index}
+                index={(currentPage - 1) * PAGE_SIZE + index}
                 onAccept={handleOpenAccept}
                 onReject={handleOpenReject}
                 onViewDetails={handleViewDetails}
@@ -260,6 +272,14 @@ export const DoctorRequestsPage: React.FC = React.memo(() => {
             </div>
           )}
         </div>
+        {!loading && (
+          <Pagination
+            currentPage={currentPage}
+            totalItems={filteredRequests.length}
+            pageSize={PAGE_SIZE}
+            onPageChange={setCurrentPage}
+          />
+        )}
       </Card>
 
       <RequestDetailModal

@@ -19,3 +19,193 @@
   flex-direction: column;
   gap: 36px;
 }
+
+/* Booking Card */
+.yogaathma-booking-card {
+  display: grid;
+  grid-template-columns: 1.35fr 0.65fr;
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
+  padding: clamp(32px, 4.5vw, 52px);
+  background: var(--surface-color, #FFFFFF);
+  border: 1px solid var(--border-color, #DCE6DC);
+  border-radius: 24px;
+  box-shadow: 0 12px 36px rgba(20, 36, 28, 0.06);
+}
+
+[data-theme='dark'] .yogaathma-booking-card,
+.dark .yogaathma-booking-card {
+  background: #13251D;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+}
+
+.yogaathma-booking-card__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.yogaathma-booking-card__tag {
+  display: inline-block;
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--primary-green, #1B6B50);
+  background: rgba(27, 107, 80, 0.1);
+  padding: 5px 14px;
+  border-radius: 999px;
+}
+
+[data-theme='dark'] .yogaathma-booking-card__tag,
+.dark .yogaathma-booking-card__tag {
+  color: #5AD8A6;
+  background: rgba(90, 216, 166, 0.12);
+}
+
+.yogaathma-booking-card__title {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 600;
+  color: var(--text-primary, #14241C);
+  margin: 0;
+  line-height: 1.2;
+}
+
+[data-theme='dark'] .yogaathma-booking-card__title,
+.dark .yogaathma-booking-card__title {
+  color: #F2F7F4;
+}
+
+.yogaathma-booking-card__desc {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.98rem;
+  line-height: 1.68;
+  color: var(--text-secondary, #485E53);
+  margin: 0;
+  max-width: 600px;
+}
+
+.yogaathma-booking-card__options {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-primary, #14241C);
+  margin: 4px 0 0;
+}
+
+[data-theme='dark'] .yogaathma-booking-card__desc,
+.dark .yogaathma-booking-card__desc {
+  color: #A6C2B4;
+}
+
+[data-theme='dark'] .yogaathma-booking-card__options,
+.dark .yogaathma-booking-card__options {
+  color: #E2ECE6;
+}
+
+/* Action Buttons Column */
+.yogaathma-booking-card__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.yogaathma-booking-btn-whatsapp,
+.yogaathma-booking-btn-call,
+.yogaathma-booking-btn-schedule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.yogaathma-booking-btn-whatsapp {
+  background: var(--primary-green, #1B6B50);
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(27, 107, 80, 0.24);
+}
+
+.yogaathma-booking-btn-whatsapp:hover {
+  transform: translateY(-2px);
+  background: #155740;
+}
+
+.yogaathma-booking-btn-call,
+.yogaathma-booking-btn-schedule {
+  background: transparent;
+  color: var(--primary-green, #1B6B50);
+  border: 1.5px solid rgba(27, 107, 80, 0.35);
+}
+
+.yogaathma-booking-btn-call:hover,
+.yogaathma-booking-btn-schedule:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary-green, #1B6B50);
+  background: rgba(27, 107, 80, 0.08);
+}
+
+[data-theme='dark'] .yogaathma-booking-btn-call,
+.dark .yogaathma-booking-btn-call,
+[data-theme='dark'] .yogaathma-booking-btn-schedule,
+.dark .yogaathma-booking-btn-schedule {
+  color: #5AD8A6;
+  border-color: rgba(90, 216, 166, 0.35);
+}
+
+[data-theme='dark'] .yogaathma-booking-btn-call:hover,
+.dark .yogaathma-booking-btn-call:hover,
+[data-theme='dark'] .yogaathma-booking-btn-schedule:hover,
+.dark .yogaathma-booking-btn-schedule:hover {
+  border-color: #5AD8A6;
+  background: rgba(90, 216, 166, 0.1);
+}
+
+/* Philosophy & Disclaimer */
+.yogaathma-philosophy-quote {
+  max-width: 780px;
+  margin: 0 auto;
+  padding-top: 8px;
+}
+
+.yogaathma-mantra {
+  font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--text-primary, #14241C);
+  margin: 0 0 10px;
+}
+
+[data-theme='dark'] .yogaathma-mantra,
+.dark .yogaathma-mantra {
+  color: #E2ECE6;
+}
+
+.yogaathma-disclaimer {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #5A7065);
+  margin: 0;
+}
+
+[data-theme='dark'] .yogaathma-disclaimer,
+.dark .yogaathma-disclaimer {
+  color: #8CA69A;
+}
+
+@media (max-width: 900px) {
+  .yogaathma-booking-card {
+    grid-template-columns: 1fr;
+  }
+}

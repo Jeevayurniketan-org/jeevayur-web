@@ -56,7 +56,7 @@
 .editorial-grid {
   display: grid;
   grid-template-columns: 1.18fr 0.82fr;
-  align-items: end;
+  align-items: center;
   gap: clamp(32px, 5vw, 72px);
 }
 
@@ -85,9 +85,9 @@
 .editorial-right {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-  padding-bottom: 6px;
+  align-items: flex-end;
+  justify-self: end;
+  gap: 20px;
 }
 
 .editorial-description {
@@ -96,8 +96,8 @@
   line-height: 1.65;
   color: var(--text-secondary, #485E53);
   margin: 0;
-  max-width: 500px;
-  text-align: left;
+  max-width: 440px;
+  text-align: right;
 }
 
 .editorial-action {
@@ -748,13 +748,57 @@
   color: #FFFFFF;
 }
 
-.yoga-schedule-loading,
-.yoga-schedule-empty {
+.yoga-schedule-loading {
   text-align: center;
   padding: 48px 20px;
   background: var(--surface-color, #FFFFFF);
   border-radius: 16px;
   border: 1px solid var(--border-color, #E2E8DE);
+}
+
+.yoga-schedule-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(44px, 6vw, 64px) 24px;
+  background: var(--surface-color, #FFFFFF);
+  border-radius: 20px;
+  border: 1px dashed var(--border-color, #D4DFD7);
+  box-shadow: 0 4px 20px rgba(20, 36, 28, 0.04);
+  max-width: 640px;
+  margin: 12px auto 0;
+}
+
+.yoga-schedule-empty-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(201, 141, 59, 0.12);
+  color: var(--accent-gold, #C98D3B);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.yoga-schedule-empty h4 {
+  font-family: var(--font-serif, 'Playfair Display', serif);
+  font-size: 1.45rem;
+  font-weight: 600;
+  color: var(--text-primary, #14241C);
+  margin: 0 0 10px;
+  letter-spacing: -0.01em;
+}
+
+.yoga-schedule-empty p {
+  font-family: var(--font-sans, 'Inter', sans-serif);
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #485E53);
+  max-width: 440px;
+  margin: 0 0 22px;
 }
 
 .yoga-empty-state-large {
@@ -808,16 +852,21 @@
 .yoga-empty-whatsapp-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-top: 14px;
-  padding: 9px 20px;
+  gap: 8px;
+  padding: 11px 24px;
   background: var(--primary-green, #1B6B50);
   color: #FFFFFF;
   border-radius: 999px;
   text-decoration: none;
   font-family: var(--font-display, 'Outfit', sans-serif);
-  font-size: 0.84rem;
+  font-size: 0.88rem;
   font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.yoga-empty-whatsapp-btn:hover {
+  transform: translateY(-1px);
+  background: #155740;
 }
 
 .yoga-classes-grid {
@@ -1321,4 +1370,85 @@
   justify-content: center;
   gap: 16px;
   flex-wrap: wrap;
+}
+
+/* Program Action Buttons (replaces Program Details card) */
+.yoga-program-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.yoga-action-btn-primary {
+  padding: 13px 28px !important;
+  border-radius: 999px !important;
+  font-size: 0.94rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  box-shadow: 0 6px 18px rgba(27, 107, 80, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.yoga-action-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(27, 107, 80, 0.28);
+}
+
+.yoga-action-btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary-green, #1B6B50);
+  border: 1.5px solid var(--primary-green, #1B6B50);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.yoga-action-btn-whatsapp:hover {
+  transform: translateY(-2px);
+  background: var(--primary-green, #1B6B50);
+  color: #FFFFFF;
+}
+
+[data-theme='dark'] .yoga-action-btn-whatsapp,
+.dark .yoga-action-btn-whatsapp {
+  color: #5AD8A6;
+  border-color: #5AD8A6;
+}
+
+[data-theme='dark'] .yoga-action-btn-whatsapp:hover,
+.dark .yoga-action-btn-whatsapp:hover {
+  background: #5AD8A6;
+  color: #0D1B14;
+}
+
+/* Yoga Programs Skeleton Grid (matches Treatments page) */
+.yoga-programs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+  .yoga-programs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .yoga-programs-grid {
+    grid-template-columns: 1fr;
+  }
 }

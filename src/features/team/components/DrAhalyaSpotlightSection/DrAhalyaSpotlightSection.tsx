@@ -111,19 +111,8 @@ export const DrAhalyaSpotlightSection: React.FC = React.memo(() => {
     <section id="practitioners-spotlight" className="ahalya-spotlight-section" aria-label="Practitioner Spotlight and Clinical Methodologies">
       <div className="ahalya-spotlight-container">
         
-        {/* Top Header Badge & Switcher */}
+        {/* Top Header & Switcher */}
         <div className="ahalya-spotlight-top text-center">
-          <motion.div
-            className="section-pill"
-            initial={{ opacity: 0, y: 15 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            <Sparkles size={14} />
-            <span>Ayurveda • Yoga • Meditation • Holistic Wellness</span>
-          </motion.div>
-
           <h2 className="spotlight-main-title">
             In-Depth <span className="text-primary-green">Practitioner Spotlight</span>
           </h2>
@@ -142,7 +131,7 @@ export const DrAhalyaSpotlightSection: React.FC = React.memo(() => {
               onClick={() => setActivePractitioner('dr-ahalya')}
             >
               <Sparkles size={16} />
-              <span>Dr. Ahalya T.S. (Ayurveda &amp; Wellness Consultant)</span>
+              <span>Dr. Ahalya T.S. · Ayurveda</span>
             </button>
             <button
               type="button"
@@ -152,7 +141,7 @@ export const DrAhalyaSpotlightSection: React.FC = React.memo(() => {
               onClick={() => setActivePractitioner('devadarsan')}
             >
               <Compass size={16} />
-              <span>Devadarsan T.S. (Yoga &amp; Meditation Teacher)</span>
+              <span>Devadarsan T.S. · Yoga &amp; Meditation</span>
             </button>
           </div>
         </div>

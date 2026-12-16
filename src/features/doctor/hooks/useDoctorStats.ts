@@ -1,33 +1,19 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useCallback } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { doctorService, INITIAL_STATS } from '../services/doctorService';
 import type { DoctorStatItem } from '../types';
 
 export const useDoctorStats = () => {
-  const [stats, setStats] = useState<DoctorStatItem[]>(INITIAL_STATS);
-  const [loading, setLoading] = useState<boolean>(true);
+  const queryClient = useQueryClient();
+
+  const { data: stats = INITIAL_STATS, isLoading: loading } = useQuery<DoctorStatItem[]>({
+    queryKey: ['doctor', 'stats'],
+    queryFn: () => doctorService.getStats(),
+  });
 
   const refreshStats = useCallback(async () => {
-    setLoading(true);
-    try {
-      const data = await doctorService.getStats();
-      setStats(data);
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    let mounted = true;
-    doctorService.getStats().then((data) => {
-      if (mounted) {
-        setStats(data);
-        setLoading(false);
-      }
-    });
-    return () => {
-      mounted = false;
-    };
-  }, []);
+    await queryClient.invalidateQueries({ queryKey: ['doctor', 'stats'] });
+  }, [queryClient]);
 
   return { stats, loading, refreshStats };
 };

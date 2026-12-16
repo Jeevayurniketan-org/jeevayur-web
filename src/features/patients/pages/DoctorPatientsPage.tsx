@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { UserPlus } from 'lucide-react';
 import { Card } from '@/shared/ui/card';
+import { Pagination } from '@/shared/components/Pagination';
 import { DoctorSearchFilterStrip, type FilterSelectConfig, type FilterPillConfig } from '@/shared/ui/DoctorSearchFilterStrip';
 import { PatientListItem } from '../components/PatientListItem';
 import { PatientListItemSkeleton } from '../components/PatientListItemSkeleton';
@@ -17,7 +18,6 @@ export const DoctorPatientsPage: React.FC = React.memo(() => {
   const [activeStatus, setActiveStatus] = useState<PatientFilterOption>('All');
   const [selectedGender, setSelectedGender] = useState('All');
   const [selectedSource, setSelectedSource] = useState('All');
-  const [limit] = useState(50);
   const [detailPatient, setDetailPatient] = useState<Patient | null>(null);
   const [isDetailLoading, setIsDetailLoading] = useState(false);
   const [viewingPatientId, setViewingPatientId] = useState<string | number | null>(null);
@@ -31,15 +31,23 @@ export const DoctorPatientsPage: React.FC = React.memo(() => {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
+  const PAGE_SIZE = 10;
+  const [currentPage, setCurrentPage] = useState(1);
+
   const queryParams = useMemo(() => ({
     search: debouncedSearch || undefined,
     status: activeStatus,
     gender: selectedGender,
     source: selectedSource,
-    limit,
-  }), [debouncedSearch, activeStatus, selectedGender, selectedSource, limit]);
+    page: currentPage,
+    limit: PAGE_SIZE,
+  }), [debouncedSearch, activeStatus, selectedGender, selectedSource, currentPage]);
 
-  const { patients, counts, loading, addPatient, updatePatientStatus } = usePatients(queryParams);
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [debouncedSearch, activeStatus, selectedGender, selectedSource]);
+
+  const { patients, total, counts, loading, addPatient, updatePatientStatus } = usePatients(queryParams);
 
   const handleReset = useCallback(() => {
     setSearchQuery('');
@@ -68,6 +76,8 @@ export const DoctorPatientsPage: React.FC = React.memo(() => {
         const nextStatus = patient.status === 'Completed' ? 'Uncompleted' : 'Completed';
         await updatePatientStatus(patient.id, nextStatus);
         setDetailPatient((prev) => (prev?.id === patient.id ? { ...prev, status: nextStatus } : prev));
+      } catch (err) {
+        console.error('Failed to update patient status:', err);
       } finally {
         setUpdatingPatientId(null);
       }
@@ -190,7 +200,7 @@ export const DoctorPatientsPage: React.FC = React.memo(() => {
                   <PatientListItem
                     key={patient.id}
                     patient={patient}
-                    index={index}
+                    index={(currentPage - 1) * PAGE_SIZE + index}
                     onViewDetails={handleViewDetails}
                     onToggleStatus={handleToggleStatus}
                     isStatusUpdating={updatingPatientId === patient.id}
@@ -207,6 +217,14 @@ export const DoctorPatientsPage: React.FC = React.memo(() => {
             </tbody>
           </table>
         </div>
+        {!loading && (
+          <Pagination
+            currentPage={currentPage}
+            totalItems={total}
+            pageSize={PAGE_SIZE}
+            onPageChange={setCurrentPage}
+          />
+        )}
       </Card>
 
       <PatientDetailModal

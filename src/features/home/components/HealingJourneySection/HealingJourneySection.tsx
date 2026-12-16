@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { BookAppointmentButton } from '@/shared/components/BookAppointmentButton';
 import { ROUTES } from '@/shared/config/routes';
 import { staggerContainerVariants, fadeUpVariants, standardViewport } from '@/shared/lib/animations';
@@ -146,10 +146,6 @@ export const HealingJourneySection: React.FC = React.memo(() => {
           whileInView="visible"
           viewport={standardViewport}
         >
-          <motion.div className="section-pill" variants={fadeUpVariants}>
-            <Sparkles size={14} />
-            <span>Mindful Disciplines</span>
-          </motion.div>
           <motion.h2 className="journey-title" variants={fadeUpVariants}>
             Our <span className="text-primary-green">Yoga</span>
           </motion.h2>

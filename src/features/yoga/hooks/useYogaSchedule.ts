@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
   YogaSession,
   YogaFormData,
@@ -6,10 +7,7 @@ import type {
 import { yogaService } from '../services/yogaService';
 
 export const useYogaSchedule = () => {
-  const [sessions, setSessions] = useState<YogaSession[]>([]);
-  const [filteredSessions, setFilteredSessions] = useState<YogaSession[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
+  const queryClient = useQueryClient();
 
   const [selectedDay, setSelectedDay] = useState<string>('All');
   const [selectedFormat, setSelectedFormat] = useState<string>('all');
@@ -30,40 +28,36 @@ export const useYogaSchedule = () => {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
-  const fetchTotalSessions = useCallback(async () => {
-    try {
-      const data = await yogaService.getAll();
-      setSessions(data);
-    } catch (err) {
-      console.error('Failed to load total yoga sessions:', err);
-    }
-  }, []);
+  const { data: sessions = [], isLoading: isAllLoading } = useQuery({
+    queryKey: ['yoga', 'sessions', 'all'],
+    queryFn: () => yogaService.getAll(),
+  });
 
-  const fetchFilteredSessions = useCallback(async () => {
-    setIsLoading(true);
-    try {
-      const data = await yogaService.getAll({
+  const {
+    data: filteredSessions = [],
+    isLoading: isFilteredLoading,
+    error: queryError,
+  } = useQuery({
+    queryKey: ['yoga', 'sessions', { day: selectedDay, format: selectedFormat, level: selectedLevel, search: debouncedSearch }],
+    queryFn: () =>
+      yogaService.getAll({
         day: selectedDay,
         format: selectedFormat,
         level: selectedLevel,
         search: debouncedSearch,
-      });
-      setFilteredSessions(data);
-      setError(null);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load yoga schedules');
-    } finally {
-      setIsLoading(false);
-    }
-  }, [selectedDay, selectedFormat, selectedLevel, debouncedSearch]);
+      }),
+  });
 
-  useEffect(() => {
-    fetchTotalSessions();
-  }, [fetchTotalSessions]);
+  const isLoading = isAllLoading || isFilteredLoading;
+  const error = queryError instanceof Error ? queryError.message : queryError ? 'Failed to load yoga schedules' : null;
 
-  useEffect(() => {
-    fetchFilteredSessions();
-  }, [fetchFilteredSessions]);
+  const fetchTotalSessions = useCallback(async () => {
+    await queryClient.invalidateQueries({ queryKey: ['yoga', 'sessions', 'all'] });
+  }, [queryClient]);
+
+  const fetchFilteredSessions = useCallback(async () => {
+    await queryClient.invalidateQueries({ queryKey: ['yoga', 'sessions'] });
+  }, [queryClient]);
 
   useEffect(() => {
     const handleUpdate = () => {
