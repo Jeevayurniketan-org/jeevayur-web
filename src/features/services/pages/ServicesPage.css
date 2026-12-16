@@ -56,7 +56,7 @@
 .editorial-grid {
   display: grid;
   grid-template-columns: 1.18fr 0.82fr;
-  align-items: end;
+  align-items: center;
   gap: clamp(32px, 5vw, 72px);
 }
 
@@ -86,8 +86,9 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 18px;
-  padding-bottom: 6px;
+  gap: 20px;
+  padding-left: 28px;
+  border-left: 2px solid rgba(27, 107, 80, 0.22);
 }
 
 .editorial-description {
