@@ -14,7 +14,7 @@ import { useYogaSchedule } from '../hooks/useYogaSchedule';
 import { YogaProgramImageCard } from '../components/YogaProgramImageCard';
 import { BookAppointmentButton } from '@/shared/components/BookAppointmentButton';
 import { YogaBookingCard } from '../components/YogaBookingCard';
-import { YogaTimetableCardSkeleton } from '../components/YogaScheduleSkeleton';
+import { YogaTimetableCardSkeleton, YogaProgramCardSkeleton } from '../components/YogaScheduleSkeleton';
 import { YOGAATHMA_DATA } from '../data/yogaathmaData';
 import { CLINIC_CONTACT } from '@/shared/config/clinicContact';
 import { galleryService } from '@/features/gallery/services/galleryService';
@@ -219,7 +219,11 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
               </p>
             </div>
 
-            {programs.length === 0 ? (
+            {isLoading ? (
+              <div className="yoga-programs-grid" role="status" aria-label="Loading yoga programs">
+                <YogaProgramCardSkeleton />
+              </div>
+            ) : programs.length === 0 ? (
               <div className="yoga-empty-state-large">
                 <Leaf size={48} className="yoga-empty-icon-large" />
                 <h3 className="yoga-empty-title-large">No Yoga Programs Available</h3>
