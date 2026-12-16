@@ -1431,3 +1431,24 @@
   background: #5AD8A6;
   color: #0D1B14;
 }
+
+/* Yoga Programs Skeleton Grid (matches Treatments page) */
+.yoga-programs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+@media (max-width: 1024px) {
+  .yoga-programs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .yoga-programs-grid {
+    grid-template-columns: 1fr;
+  }
+}
