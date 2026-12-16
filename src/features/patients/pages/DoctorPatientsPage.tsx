@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { UserPlus } from 'lucide-react';
 import { Card } from '@/shared/ui/card';
+import { Pagination } from '@/shared/components/Pagination';
 import { DoctorSearchFilterStrip, type FilterSelectConfig, type FilterPillConfig } from '@/shared/ui/DoctorSearchFilterStrip';
 import { PatientListItem } from '../components/PatientListItem';
 import { PatientListItemSkeleton } from '../components/PatientListItemSkeleton';
@@ -40,6 +41,17 @@ export const DoctorPatientsPage: React.FC = React.memo(() => {
   }), [debouncedSearch, activeStatus, selectedGender, selectedSource, limit]);
 
   const { patients, counts, loading, addPatient, updatePatientStatus } = usePatients(queryParams);
+  const PAGE_SIZE = 10;
+  const [currentPage, setCurrentPage] = useState(1);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [patients.length]);
+
+  const paginatedPatients = useMemo(
+    () => patients.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE),
+    [patients, currentPage]
+  );
 
   const handleReset = useCallback(() => {
     setSearchQuery('');
@@ -185,12 +197,12 @@ export const DoctorPatientsPage: React.FC = React.memo(() => {
             <tbody>
               {loading ? (
                 <PatientListItemSkeleton />
-              ) : patients.length > 0 ? (
-                patients.map((patient, index) => (
+              ) : paginatedPatients.length > 0 ? (
+                paginatedPatients.map((patient, index) => (
                   <PatientListItem
                     key={patient.id}
                     patient={patient}
-                    index={index}
+                    index={(currentPage - 1) * PAGE_SIZE + index}
                     onViewDetails={handleViewDetails}
                     onToggleStatus={handleToggleStatus}
                     isStatusUpdating={updatingPatientId === patient.id}
@@ -207,6 +219,14 @@ export const DoctorPatientsPage: React.FC = React.memo(() => {
             </tbody>
           </table>
         </div>
+        {!loading && (
+          <Pagination
+            currentPage={currentPage}
+            totalItems={patients.length}
+            pageSize={PAGE_SIZE}
+            onPageChange={setCurrentPage}
+          />
+        )}
       </Card>
 
       <PatientDetailModal
