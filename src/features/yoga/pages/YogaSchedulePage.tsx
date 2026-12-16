@@ -119,18 +119,6 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
     }
   }, [filteredPrograms, selectedProgramId]);
 
-  const activeProgram = useMemo(() => {
-    return filteredPrograms.find((p) => p.id === selectedProgramId) || filteredPrograms[0] || null;
-  }, [filteredPrograms, selectedProgramId]);
-
-  const handleSelectProgram = (program: YogaProgram) => {
-    setSelectedProgramId(program.id);
-    const element = document.getElementById('yoga-program-details');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
   const dayCounts = useMemo(() => {
     const counts: Record<string, number> = {};
     DAYS_OF_WEEK.forEach(({ key }) => {
@@ -270,8 +258,8 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
                       >
                         <YogaProgramImageCard
                           program={program}
-                          isSelected={activeProgram?.id === program.id}
-                          onSelect={() => handleSelectProgram(program)}
+                          isSelected={false}
+                          onSelect={() => {}}
                         />
                       </motion.div>
                     );

@@ -5,7 +5,6 @@ import { Navbar, Footer } from '@/shared/layout';
 import { BookAppointmentButton } from '@/shared/components/BookAppointmentButton';
 import { CLINIC_CONTACT } from '@/shared/config/clinicContact';
 import { useTreatments } from '../hooks/useTreatments';
-import type { AyurvedaService } from '../types';
 import { TreatmentImageCard } from '../components/TreatmentImageCard';
 import { TreatmentCardSkeleton } from '../components/TreatmentCardSkeleton';
 import {
@@ -54,14 +53,6 @@ export const ServicesPage: React.FC = React.memo(() => {
   const activeService = useMemo(() => {
     return filteredServices.find((s) => s.id === selectedServiceId) || filteredServices[0] || null;
   }, [filteredServices, selectedServiceId]);
-
-  const handleSelectService = (service: AyurvedaService) => {
-    setSelectedServiceId(service.id);
-    const element = document.getElementById('treatment-details');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
 
   return (
     <div className="services-page-shell">
@@ -169,8 +160,8 @@ export const ServicesPage: React.FC = React.memo(() => {
                         >
                           <TreatmentImageCard
                             service={service}
-                            isSelected={activeService?.id === service.id}
-                            onSelect={() => handleSelectService(service)}
+                            isSelected={false}
+                            onSelect={() => {}}
                           />
                         </motion.div>
                       );
