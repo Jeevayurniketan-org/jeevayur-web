@@ -76,6 +76,8 @@ export const DoctorPatientsPage: React.FC = React.memo(() => {
         const nextStatus = patient.status === 'Completed' ? 'Uncompleted' : 'Completed';
         await updatePatientStatus(patient.id, nextStatus);
         setDetailPatient((prev) => (prev?.id === patient.id ? { ...prev, status: nextStatus } : prev));
+      } catch (err) {
+        console.error('Failed to update patient status:', err);
       } finally {
         setUpdatingPatientId(null);
       }
