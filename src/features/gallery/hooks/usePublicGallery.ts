@@ -1,39 +1,29 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { GalleryItem, GalleryCategory } from '../types';
 import { galleryService } from '../services/galleryService';
 
 export const usePublicGallery = (category?: GalleryCategory) => {
-  const [items, setItems] = useState<GalleryItem[]>(() => {
-    const cached = galleryService.getCachedItems();
-    return category ? cached.filter((i) => i.category === category) : cached;
-  });
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  const queryClient = useQueryClient();
 
   useEffect(() => {
-    let mounted = true;
+    return galleryService.subscribe(() => {
+      queryClient.invalidateQueries({ queryKey: ['gallery', 'public'] });
+    });
+  }, [queryClient]);
 
-    const load = async () => {
-      try {
-        const res = await galleryService.getItems(category);
-        if (mounted) {
-          setItems(res.items);
-        }
-      } catch {
-      } finally {
-        if (mounted) {
-          setIsLoading(false);
-        }
-      }
-    };
-
-    load();
-    const unsubscribe = galleryService.subscribe(load);
-
-    return () => {
-      mounted = false;
-      unsubscribe();
-    };
-  }, [category]);
+  const { data: items = [], isLoading } = useQuery<GalleryItem[]>({
+    queryKey: ['gallery', 'public', category ?? 'all'],
+    queryFn: async () => {
+      const res = await galleryService.getItems(category);
+      return res.items;
+    },
+    initialData: () => {
+      const cached = galleryService.getCachedItems();
+      const filtered = category ? cached.filter((i) => i.category === category) : cached;
+      return filtered.length > 0 ? filtered : undefined;
+    },
+  });
 
   return { items, isLoading };
 };
