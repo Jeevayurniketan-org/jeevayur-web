@@ -1,41 +1,26 @@
-import { useState, useEffect } from 'react';
+import { useEffect } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { treatmentService } from '../services/treatmentService';
 import { galleryService } from '@/features/gallery/services/galleryService';
-import type { AyurvedaService, FaqItem } from '../types';
 
 export const useTreatments = (category = 'all', search = '') => {
-  const [services, setServices] = useState<AyurvedaService[]>([]);
-  const [faqs, setFaqs] = useState<FaqItem[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
+  const queryClient = useQueryClient();
 
   useEffect(() => {
-    let mounted = true;
-
-    const loadData = () => {
-      setLoading(true);
-      treatmentService.getServices({ category, search }).then((data) => {
-        if (mounted) {
-          setServices(data);
-          setLoading(false);
-        }
-      });
-    };
-
-    const timer = setTimeout(loadData, search ? 250 : 0);
-    const unsubscribe = galleryService.subscribe(loadData);
-
-    return () => {
-      mounted = false;
-      clearTimeout(timer);
-      unsubscribe();
-    };
-  }, [category, search]);
-
-  useEffect(() => {
-    treatmentService.getFaqs().then((faqData) => {
-      setFaqs(faqData);
+    return galleryService.subscribe(() => {
+      queryClient.invalidateQueries({ queryKey: ['treatments'] });
     });
-  }, []);
+  }, [queryClient]);
+
+  const { data: services = [], isLoading: loading } = useQuery({
+    queryKey: ['treatments', 'services', category, search],
+    queryFn: () => treatmentService.getServices({ category, search }),
+  });
+
+  const { data: faqs = [] } = useQuery({
+    queryKey: ['treatments', 'faqs'],
+    queryFn: () => treatmentService.getFaqs(),
+  });
 
   return { services, faqs, loading };
 };
