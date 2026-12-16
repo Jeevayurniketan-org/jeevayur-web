@@ -18,7 +18,6 @@ export const DoctorPatientsPage: React.FC = React.memo(() => {
   const [activeStatus, setActiveStatus] = useState<PatientFilterOption>('All');
   const [selectedGender, setSelectedGender] = useState('All');
   const [selectedSource, setSelectedSource] = useState('All');
-  const [limit] = useState(50);
   const [detailPatient, setDetailPatient] = useState<Patient | null>(null);
   const [isDetailLoading, setIsDetailLoading] = useState(false);
   const [viewingPatientId, setViewingPatientId] = useState<string | number | null>(null);
@@ -32,26 +31,23 @@ export const DoctorPatientsPage: React.FC = React.memo(() => {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
+  const PAGE_SIZE = 10;
+  const [currentPage, setCurrentPage] = useState(1);
+
   const queryParams = useMemo(() => ({
     search: debouncedSearch || undefined,
     status: activeStatus,
     gender: selectedGender,
     source: selectedSource,
-    limit,
-  }), [debouncedSearch, activeStatus, selectedGender, selectedSource, limit]);
-
-  const { patients, counts, loading, addPatient, updatePatientStatus } = usePatients(queryParams);
-  const PAGE_SIZE = 10;
-  const [currentPage, setCurrentPage] = useState(1);
+    page: currentPage,
+    limit: PAGE_SIZE,
+  }), [debouncedSearch, activeStatus, selectedGender, selectedSource, currentPage]);
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [patients.length]);
+  }, [debouncedSearch, activeStatus, selectedGender, selectedSource]);
 
-  const paginatedPatients = useMemo(
-    () => patients.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE),
-    [patients, currentPage]
-  );
+  const { patients, total, counts, loading, addPatient, updatePatientStatus } = usePatients(queryParams);
 
   const handleReset = useCallback(() => {
     setSearchQuery('');
@@ -197,8 +193,8 @@ export const DoctorPatientsPage: React.FC = React.memo(() => {
             <tbody>
               {loading ? (
                 <PatientListItemSkeleton />
-              ) : paginatedPatients.length > 0 ? (
-                paginatedPatients.map((patient, index) => (
+              ) : patients.length > 0 ? (
+                patients.map((patient, index) => (
                   <PatientListItem
                     key={patient.id}
                     patient={patient}
@@ -222,7 +218,7 @@ export const DoctorPatientsPage: React.FC = React.memo(() => {
         {!loading && (
           <Pagination
             currentPage={currentPage}
-            totalItems={patients.length}
+            totalItems={total}
             pageSize={PAGE_SIZE}
             onPageChange={setCurrentPage}
           />

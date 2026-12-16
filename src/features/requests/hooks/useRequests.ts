@@ -1,47 +1,40 @@
-import { useState, useEffect, useCallback } from 'react';
-import type { PatientRequest } from '../types';
+import { useCallback } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { requestService, type RequestFilterQuery, type RequestCounts } from '../services/requestService';
 
-export const useRequests = (query?: RequestFilterQuery) => {
-  const [requests, setRequests] = useState<PatientRequest[]>([]);
-  const [counts, setCounts] = useState<RequestCounts>({
-    all: 0,
-    pending: 0,
-    accepted: 0,
-    rejected: 0,
-  });
-  const [loading, setLoading] = useState(true);
+const DEFAULT_COUNTS: RequestCounts = {
+  all: 0,
+  pending: 0,
+  accepted: 0,
+  rejected: 0,
+};
 
-  const queryKey = JSON.stringify(query || {});
+export const useRequests = (query?: RequestFilterQuery) => {
+  const queryClient = useQueryClient();
+
+  const { data, isLoading: loading } = useQuery({
+    queryKey: ['requests', query || {}],
+    queryFn: () => requestService.getRequests(query),
+  });
+
+  const requests = data?.requests ?? [];
+  const counts = data?.counts ?? DEFAULT_COUNTS;
 
   const fetchRequests = useCallback(async () => {
-    try {
-      setLoading(true);
-      const res = await requestService.getRequests(query);
-      setRequests(res.requests);
-      setCounts(res.counts);
-    } finally {
-      setLoading(false);
-    }
-  }, [queryKey]);
-
-  useEffect(() => {
-    fetchRequests();
-  }, [fetchRequests]);
+    await queryClient.invalidateQueries({ queryKey: ['requests'] });
+  }, [queryClient]);
 
   const acceptRequest = useCallback(async (id: string) => {
     const updated = await requestService.acceptRequest(id);
-    setRequests((prev) => prev.map((r) => (r.id === id ? updated : r)));
-    await fetchRequests();
+    await queryClient.invalidateQueries({ queryKey: ['requests'] });
     return updated;
-  }, [fetchRequests]);
+  }, [queryClient]);
 
   const rejectRequest = useCallback(async (id: string, reason?: string) => {
     const updated = await requestService.rejectRequest(id, reason);
-    setRequests((prev) => prev.map((r) => (r.id === id ? updated : r)));
-    await fetchRequests();
+    await queryClient.invalidateQueries({ queryKey: ['requests'] });
     return updated;
-  }, [fetchRequests]);
+  }, [queryClient]);
 
   return {
     requests,
