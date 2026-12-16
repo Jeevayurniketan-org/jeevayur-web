@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import {
   Video,
@@ -47,21 +48,21 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
 
   const [activeDay, setActiveDay] = useState<DayOfWeek>('Monday');
   const [activeFormat, setActiveFormat] = useState<YogaFormat | 'all'>('all');
-  const [programs, setPrograms] = useState<YogaProgram[]>([]);
   const [activeProgramFilter, setActiveProgramFilter] = useState<string>('all');
   const [selectedProgramId, setSelectedProgramId] = useState<string>('');
   const yogaGridRef = useRef<HTMLDivElement>(null);
   const yogaCols = useGridColumns(yogaGridRef, 4);
+  const queryClient = useQueryClient();
 
   const { hero } = YOGAATHMA_DATA;
 
-  useEffect(() => {
-    let mounted = true;
-    const loadPrograms = async () => {
+  const { data: programs = [], isLoading: isProgramsLoading } = useQuery<YogaProgram[]>({
+    queryKey: ['yoga', 'programs'],
+    queryFn: async () => {
       try {
         const galleryResult = await galleryService.getItems('yoga');
-        if (mounted && galleryResult.items.length > 0) {
-          const mapped: YogaProgram[] = galleryResult.items.map((item, index) => ({
+        if (galleryResult.items.length > 0) {
+          return galleryResult.items.map((item, index) => ({
             id: item.id,
             number: String(index + 1).padStart(2, '0'),
             title: item.title,
@@ -76,27 +77,18 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
             format: '',
             duration: '',
           }));
-          setPrograms(mapped);
-          setSelectedProgramId((prev) => {
-            return mapped.some((p) => p.id === prev) ? prev : (mapped[0]?.id || '');
-          });
-          return;
         }
       } catch {
       }
-      if (mounted) {
-        setPrograms([]);
-        setSelectedProgramId('');
-      }
-    };
+      return [];
+    },
+  });
 
-    loadPrograms();
-    const unsubscribe = galleryService.subscribe(loadPrograms);
-    return () => {
-      mounted = false;
-      unsubscribe();
-    };
-  }, []);
+  useEffect(() => {
+    return galleryService.subscribe(() => {
+      queryClient.invalidateQueries({ queryKey: ['yoga', 'programs'] });
+    });
+  }, [queryClient]);
 
   const whatsappHeroUrl = CLINIC_CONTACT.getWhatsappUrl(hero.whatsappMessage);
 
@@ -219,7 +211,7 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
               </p>
             </div>
 
-            {isLoading ? (
+            {isProgramsLoading ? (
               <div className="yoga-programs-grid" role="status" aria-label="Loading yoga programs">
                 <TreatmentCardSkeleton />
               </div>
