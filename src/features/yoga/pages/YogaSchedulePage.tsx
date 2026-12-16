@@ -13,7 +13,8 @@ import {
 import { useYogaSchedule } from '../hooks/useYogaSchedule';
 import { YogaProgramImageCard } from '../components/YogaProgramImageCard';
 import { YogaBookingCard } from '../components/YogaBookingCard';
-import { YogaTimetableCardSkeleton, YogaProgramCardSkeleton } from '../components/YogaScheduleSkeleton';
+import { YogaTimetableCardSkeleton } from '../components/YogaScheduleSkeleton';
+import { TreatmentCardSkeleton } from '@/features/services/components/TreatmentCardSkeleton';
 import { YOGAATHMA_DATA } from '../data/yogaathmaData';
 import { CLINIC_CONTACT } from '@/shared/config/clinicContact';
 import { galleryService } from '@/features/gallery/services/galleryService';
@@ -220,7 +221,7 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
 
             {isLoading ? (
               <div className="yoga-programs-grid" role="status" aria-label="Loading yoga programs">
-                <YogaProgramCardSkeleton />
+                <TreatmentCardSkeleton />
               </div>
             ) : programs.length === 0 ? (
               <div className="yoga-empty-state-large">
