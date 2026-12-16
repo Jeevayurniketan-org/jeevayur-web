@@ -31,9 +31,28 @@ export const usePatients = (initialQuery?: PatientFilterQuery) => {
   }, [queryClient]);
 
   const updatePatientStatus = useCallback(async (id: number | string, status: PatientStatus) => {
-    const updated = await patientService.updatePatientStatus(id, status);
+    await patientService.updatePatientStatus(id, status);
+    queryClient.setQueriesData<{
+      patients: Patient[];
+      total: number;
+      counts: { all: number; completed: number; uncompleted: number };
+    }>({ queryKey: ['patients'] }, (old) => {
+      if (!old) return old;
+      const target = old.patients.find((p) => String(p.id) === String(id));
+      const wasCompleted = target?.status === 'Completed';
+      const nowCompleted = status === 'Completed';
+      const completedDelta = wasCompleted === nowCompleted ? 0 : nowCompleted ? 1 : -1;
+      return {
+        ...old,
+        patients: old.patients.map((p) => (String(p.id) === String(id) ? { ...p, status } : p)),
+        counts: {
+          ...old.counts,
+          completed: Math.max(0, old.counts.completed + completedDelta),
+          uncompleted: Math.max(0, old.counts.uncompleted - completedDelta),
+        },
+      };
+    });
     await queryClient.invalidateQueries({ queryKey: ['patients'] });
-    return updated;
   }, [queryClient]);
 
   return {
