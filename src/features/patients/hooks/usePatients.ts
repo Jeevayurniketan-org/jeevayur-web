@@ -52,6 +52,7 @@ export const usePatients = (initialQuery?: PatientFilterQuery) => {
         },
       };
     });
+    await queryClient.invalidateQueries({ queryKey: ['patients'] });
   }, [queryClient]);
 
   return {
