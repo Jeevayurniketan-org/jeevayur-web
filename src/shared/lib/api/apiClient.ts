@@ -57,6 +57,7 @@ async function request<TResponse>(path: string, options: RequestInit = {}, isRet
   try {
     response = await fetch(url, {
       ...options,
+      cache: 'no-store',
       credentials: 'include',
       headers: buildHeaders(options.headers),
     });
