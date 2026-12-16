@@ -1,17 +1,9 @@
-import React, { useState, Suspense } from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Sparkles, Compass } from 'lucide-react';
+import { Sparkles, Compass } from 'lucide-react';
 import type { TeamMember } from '../../types';
 import { fadeUpVariants } from '@/shared/lib/animations';
 import './TeamMemberCard.css';
-
-const DrAhalyaModal = React.lazy(() =>
-  import('../DrAhalyaModal').then((m) => ({ default: m.DrAhalyaModal }))
-);
-
-const DoctorBioModal = React.lazy(() =>
-  import('../DoctorBioModal').then((m) => ({ default: m.DoctorBioModal }))
-);
 
 export interface TeamMemberCardProps {
   member: TeamMember;
@@ -38,8 +30,6 @@ const DOCTOR_STYLES: Record<string, DoctorStyleConfig> = {
 };
 
 export const TeamMemberCard: React.FC<TeamMemberCardProps> = React.memo(({ member }) => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
   const styleConfig: DoctorStyleConfig = DOCTOR_STYLES[member.id] || {
     bgColor: '#1B6B50',
     category: 'AYURVEDIC PHYSICIAN',
@@ -47,7 +37,6 @@ export const TeamMemberCard: React.FC<TeamMemberCardProps> = React.memo(({ membe
   };
 
   return (
-    <>
       <motion.article
         className="team-card"
         variants={fadeUpVariants}
@@ -55,10 +44,6 @@ export const TeamMemberCard: React.FC<TeamMemberCardProps> = React.memo(({ membe
         whileInView="visible"
         viewport={{ once: true, amount: 0.18 }}
         whileHover={{ y: -6 }}
-        onClick={() => setIsModalOpen(true)}
-        role="button"
-        tabIndex={0}
-        aria-label={`Explore profile of ${member.name}`}
       >
         <div className="team-card__image-box">
           <img
@@ -91,23 +76,8 @@ export const TeamMemberCard: React.FC<TeamMemberCardProps> = React.memo(({ membe
             <h3 className="team-card__name">{member.name}</h3>
             <span className="team-card__category">{styleConfig.category}</span>
           </div>
-
-          <div className="team-card__action-btn" aria-hidden="true">
-            <ArrowUpRight size={24} strokeWidth={2.6} />
-          </div>
         </div>
       </motion.article>
-
-      {isModalOpen && (
-        <Suspense fallback={null}>
-          {member.id === 'dr-ahalya' ? (
-            <DrAhalyaModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
-          ) : (
-            <DoctorBioModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} member={member} />
-          )}
-        </Suspense>
-      )}
-    </>
   );
 });
 
