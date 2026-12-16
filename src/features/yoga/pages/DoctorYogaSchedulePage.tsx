@@ -1,4 +1,4 @@
-import React, { useMemo, useCallback } from 'react';
+import React, { useMemo, useCallback, useState } from 'react';
 import {
   Sparkles,
   Plus,
@@ -15,9 +15,13 @@ import { DeleteYogaConfirmModal } from '../components/DeleteYogaConfirmModal';
 import { YogaClassCardSkeleton } from '../components/YogaScheduleSkeleton';
 import { DAYS_OF_WEEK } from '../types/yoga.types';
 import { DoctorSearchFilterStrip, type FilterSelectConfig } from '@/shared/ui';
+import { Pagination } from '@/shared/components/Pagination';
 import './DoctorYogaSchedulePage.css';
 
 export const DoctorYogaSchedulePage: React.FC = React.memo(() => {
+  const PAGE_SIZE = 12;
+  const [currentPage, setCurrentPage] = useState(1);
+
   const {
     sessions,
     filteredSessions,
@@ -204,16 +208,26 @@ export const DoctorYogaSchedulePage: React.FC = React.memo(() => {
         )}
 
         {!isLoading && filteredSessions.length > 0 && (
-          <div className="doctor-yoga-grid">
-            {filteredSessions.map((session) => (
-              <YogaClassCard
-                key={session.id}
-                session={session}
-                onEdit={handleOpenEditModal}
-                onDelete={handleDeleteSession}
-              />
-            ))}
-          </div>
+          <>
+            <div className="doctor-yoga-grid">
+              {filteredSessions
+                .slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)
+                .map((session) => (
+                <YogaClassCard
+                  key={session.id}
+                  session={session}
+                  onEdit={handleOpenEditModal}
+                  onDelete={handleDeleteSession}
+                />
+              ))}
+            </div>
+            <Pagination
+              currentPage={currentPage}
+              totalItems={filteredSessions.length}
+              pageSize={PAGE_SIZE}
+              onPageChange={setCurrentPage}
+            />
+          </>
         )}
 
         {!isLoading && filteredSessions.length === 0 && (
