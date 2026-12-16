@@ -372,7 +372,9 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
               </div>
             ) : filteredSessions.length === 0 ? (
               <div className="yoga-schedule-empty">
-                <Inbox size={32} className="text-accent-gold" />
+                <div className="yoga-schedule-empty-icon">
+                  <Inbox size={26} />
+                </div>
                 <h4>No Scheduled Sessions on {activeDay}</h4>
                 <p>
                   No classes scheduled for {activeDay} in this format. Try selecting another day or contact our desk for private sessions.
