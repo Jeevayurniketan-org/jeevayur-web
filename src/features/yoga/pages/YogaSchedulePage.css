@@ -56,7 +56,7 @@
 .editorial-grid {
   display: grid;
   grid-template-columns: 1.18fr 0.82fr;
-  align-items: end;
+  align-items: center;
   gap: clamp(32px, 5vw, 72px);
 }
 
@@ -85,9 +85,9 @@
 .editorial-right {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 18px;
-  padding-bottom: 6px;
+  align-items: flex-end;
+  justify-self: end;
+  gap: 20px;
 }
 
 .editorial-description {
@@ -96,8 +96,8 @@
   line-height: 1.65;
   color: var(--text-secondary, #485E53);
   margin: 0;
-  max-width: 500px;
-  text-align: left;
+  max-width: 440px;
+  text-align: right;
 }
 
 .editorial-action {
