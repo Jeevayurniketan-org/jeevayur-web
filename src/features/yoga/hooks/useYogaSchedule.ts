@@ -28,14 +28,14 @@ export const useYogaSchedule = () => {
     return () => clearTimeout(timer);
   }, [searchQuery]);
 
-  const { data: sessions = [] } = useQuery({
+  const { data: sessions = [], isLoading: isAllLoading } = useQuery({
     queryKey: ['yoga', 'sessions', 'all'],
     queryFn: () => yogaService.getAll(),
   });
 
   const {
     data: filteredSessions = [],
-    isLoading,
+    isLoading: isFilteredLoading,
     error: queryError,
   } = useQuery({
     queryKey: ['yoga', 'sessions', { day: selectedDay, format: selectedFormat, level: selectedLevel, search: debouncedSearch }],
@@ -48,6 +48,7 @@ export const useYogaSchedule = () => {
       }),
   });
 
+  const isLoading = isAllLoading || isFilteredLoading;
   const error = queryError instanceof Error ? queryError.message : queryError ? 'Failed to load yoga schedules' : null;
 
   const fetchTotalSessions = useCallback(async () => {
