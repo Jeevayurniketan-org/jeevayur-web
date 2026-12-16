@@ -1371,3 +1371,63 @@
   gap: 16px;
   flex-wrap: wrap;
 }
+
+/* Program Action Buttons (replaces Program Details card) */
+.yoga-program-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 36px;
+}
+
+.yoga-action-btn-primary {
+  padding: 13px 28px !important;
+  border-radius: 999px !important;
+  font-size: 0.94rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em;
+  box-shadow: 0 6px 18px rgba(27, 107, 80, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.yoga-action-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(27, 107, 80, 0.28);
+}
+
+.yoga-action-btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--primary-green, #1B6B50);
+  border: 1.5px solid var(--primary-green, #1B6B50);
+  font-family: var(--font-display, 'Outfit', sans-serif);
+  font-size: 0.94rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.yoga-action-btn-whatsapp:hover {
+  transform: translateY(-2px);
+  background: var(--primary-green, #1B6B50);
+  color: #FFFFFF;
+}
+
+[data-theme='dark'] .yoga-action-btn-whatsapp,
+.dark .yoga-action-btn-whatsapp {
+  color: #5AD8A6;
+  border-color: #5AD8A6;
+}
+
+[data-theme='dark'] .yoga-action-btn-whatsapp:hover,
+.dark .yoga-action-btn-whatsapp:hover {
+  background: #5AD8A6;
+  color: #0D1B14;
+}

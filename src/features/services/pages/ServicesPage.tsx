@@ -1,13 +1,13 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Leaf } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Leaf, MessageCircle } from 'lucide-react';
 import { Navbar, Footer } from '@/shared/layout';
 import { BookAppointmentButton } from '@/shared/components/BookAppointmentButton';
+import { CLINIC_CONTACT } from '@/shared/config/clinicContact';
 import { useTreatments } from '../hooks/useTreatments';
 import type { AyurvedaService } from '../types';
 import { TreatmentImageCard } from '../components/TreatmentImageCard';
-import { TreatmentDetailsCard } from '../components/TreatmentDetailsCard';
-import { TreatmentCardSkeleton, TreatmentDetailsCardSkeleton } from '../components/TreatmentCardSkeleton';
+import { TreatmentCardSkeleton } from '../components/TreatmentCardSkeleton';
 import {
   fadeUpVariants,
   rowContainerVariants,
@@ -119,7 +119,6 @@ export const ServicesPage: React.FC = React.memo(() => {
                   <TreatmentCardSkeleton />
                 </div>
                 <div className="treatments-details-section">
-                  <TreatmentDetailsCardSkeleton />
                 </div>
               </div>
             ) : services.length === 0 ? (
@@ -180,29 +179,22 @@ export const ServicesPage: React.FC = React.memo(() => {
                 </div>
 
                 {activeService && (
-                  <div id="treatment-details" className="treatments-details-section">
-                    <div className="treatments-section-title-wrap">
-                      <h2 className="treatments-section-title">Treatment Details</h2>
-                      <p className="treatments-section-subtitle">
-                        Detailed indications, clinical methodology, and consultation booking.
-                      </p>
-                    </div>
-
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={activeService.id}
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -12 }}
-                        transition={{ duration: 0.22 }}
-                      >
-                        <TreatmentDetailsCard
-                          service={activeService}
-                          services={filteredServices}
-                          onSelectService={handleSelectService}
-                        />
-                      </motion.div>
-                    </AnimatePresence>
+                  <div id="treatment-details" className="treatments-action-row">
+                    <BookAppointmentButton
+                      label="Book Consultation"
+                      className="treatments-action-btn-primary"
+                    />
+                    <a
+                      href={CLINIC_CONTACT.getWhatsappUrl(
+                        `Hello Jeevayurniketan, I would like to enquire about "${activeService.title}".`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="treatments-action-btn-whatsapp"
+                    >
+                      <MessageCircle size={16} />
+                      <span>Enquire on WhatsApp</span>
+                    </a>
                   </div>
                 )}
               </>

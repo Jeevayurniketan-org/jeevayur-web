@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   Video,
   MapPin,
@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { useYogaSchedule } from '../hooks/useYogaSchedule';
 import { YogaProgramImageCard } from '../components/YogaProgramImageCard';
-import { YogaProgramDetailsCard } from '../components/YogaProgramDetailsCard';
+import { BookAppointmentButton } from '@/shared/components/BookAppointmentButton';
 import { YogaBookingCard } from '../components/YogaBookingCard';
 import { YogaTimetableCardSkeleton } from '../components/YogaScheduleSkeleton';
 import { YOGAATHMA_DATA } from '../data/yogaathmaData';
@@ -283,29 +283,22 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
                 </motion.div>
 
                 {activeProgram && (
-                  <div id="yoga-program-details" className="yoga-program-details-wrap">
-                    <div className="yoga-section-header text-center">
-                      <h2 className="yoga-section-heading">Program Details</h2>
-                      <p className="yoga-section-desc">
-                        Full curriculum, therapeutic focus, and reservation options.
-                      </p>
-                    </div>
-
-                    <AnimatePresence mode="wait">
-                      <motion.div
-                        key={activeProgram.id}
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -12 }}
-                        transition={{ duration: 0.22 }}
-                      >
-                        <YogaProgramDetailsCard
-                          program={activeProgram}
-                          programs={filteredPrograms}
-                          onSelectProgram={handleSelectProgram}
-                        />
-                      </motion.div>
-                    </AnimatePresence>
+                  <div id="yoga-program-details" className="yoga-program-actions">
+                    <BookAppointmentButton
+                      label="Book Consultation"
+                      className="yoga-action-btn-primary"
+                    />
+                    <a
+                      href={CLINIC_CONTACT.getWhatsappUrl(
+                        `Hello Jeevayurniketan | Yogaathma, I would like to enquire about "${activeProgram.title}".`
+                      )}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="yoga-action-btn-whatsapp"
+                    >
+                      <MessageCircle size={16} />
+                      <span>Enquire on WhatsApp</span>
+                    </a>
                   </div>
                 )}
               </>
