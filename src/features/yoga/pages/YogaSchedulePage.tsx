@@ -12,7 +12,6 @@ import {
 } from 'lucide-react';
 import { useYogaSchedule } from '../hooks/useYogaSchedule';
 import { YogaProgramImageCard } from '../components/YogaProgramImageCard';
-import { BookAppointmentButton } from '@/shared/components/BookAppointmentButton';
 import { YogaBookingCard } from '../components/YogaBookingCard';
 import { YogaTimetableCardSkeleton, YogaProgramCardSkeleton } from '../components/YogaScheduleSkeleton';
 import { YOGAATHMA_DATA } from '../data/yogaathmaData';
@@ -285,26 +284,6 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
                     );
                   })}
                 </motion.div>
-
-                {activeProgram && (
-                  <div id="yoga-program-details" className="yoga-program-actions">
-                    <BookAppointmentButton
-                      label="Book Consultation"
-                      className="yoga-action-btn-primary"
-                    />
-                    <a
-                      href={CLINIC_CONTACT.getWhatsappUrl(
-                        `Hello Jeevayurniketan | Yogaathma, I would like to enquire about "${activeProgram.title}".`
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="yoga-action-btn-whatsapp"
-                    >
-                      <MessageCircle size={16} />
-                      <span>Enquire on WhatsApp</span>
-                    </a>
-                  </div>
-                )}
               </>
             )}
           </div>
