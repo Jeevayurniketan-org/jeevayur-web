@@ -62,29 +62,41 @@
   color: var(--text-secondary, #A6C2B4);
 }
 
-/* 3-Cards-Per-Line Grid */
+/* 3-Cards-Per-Line Grid (Flexbox for centered last row) */
 .treatments-grid-3col {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 28px 24px;
   max-width: 1240px;
   margin: 0 auto;
-  align-items: start;
+  align-items: stretch;
+}
+
+.treatments-grid-3col > * {
+  flex: 0 1 calc((100% - 48px) / 3);
+  min-width: 0;
 }
 
 @media (max-width: 1040px) {
   .treatments-grid-3col {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 28px 22px;
+  }
+
+  .treatments-grid-3col > * {
+    flex: 0 1 calc((100% - 22px) / 2);
   }
 }
 
 @media (max-width: 680px) {
   .treatments-grid-3col {
-    grid-template-columns: 1fr;
     max-width: 380px;
     margin: 0 auto;
     gap: 26px;
+  }
+
+  .treatments-grid-3col > * {
+    flex: 1 1 100%;
   }
 }
 
