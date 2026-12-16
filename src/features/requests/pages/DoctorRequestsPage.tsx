@@ -36,12 +36,21 @@ export const DoctorRequestsPage: React.FC = React.memo(() => {
     return () => clearTimeout(timer);
   }, [localSearch]);
 
+  const PAGE_SIZE = 10;
+  const [currentPage, setCurrentPage] = useState(1);
+
   const queryParams = useMemo(() => ({
     status: activeFilter === 'All' ? undefined : activeFilter.toLowerCase(),
     service: selectedService === 'All' ? undefined : selectedService,
     mode: selectedMode === 'All' ? undefined : selectedMode,
     search: debouncedSearch.trim() || undefined,
-  }), [activeFilter, selectedService, selectedMode, debouncedSearch]);
+    page: currentPage,
+    limit: PAGE_SIZE,
+  }), [activeFilter, selectedService, selectedMode, debouncedSearch, currentPage]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeFilter, selectedService, selectedMode, debouncedSearch]);
 
   const {
     requests,
@@ -53,8 +62,6 @@ export const DoctorRequestsPage: React.FC = React.memo(() => {
     acceptRequest,
     rejectRequest,
   } = useRequests(queryParams);
-  const PAGE_SIZE = 10;
-  const [currentPage, setCurrentPage] = useState(1);
 
   const [detailRequest, setDetailRequest] = useState<PatientRequest | null>(null);
   const [rejectingRequest, setRejectingRequest] = useState<PatientRequest | null>(null);

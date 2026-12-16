@@ -67,6 +67,8 @@ export interface RequestFilterQuery {
   service?: string;
   mode?: string;
   search?: string;
+  page?: number;
+  limit?: number;
 }
 
 export interface RequestCounts {
@@ -111,6 +113,12 @@ export const requestService = {
     }
     if (query?.search && query.search.trim()) {
       params.set('search', query.search.trim());
+    }
+    if (query?.page !== undefined) {
+      params.set('page', String(query.page));
+    }
+    if (query?.limit !== undefined) {
+      params.set('limit', String(query.limit));
     }
 
     const queryString = params.toString() ? `?${params.toString()}` : '';
