@@ -101,14 +101,12 @@
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
 }
 
 .doctor-patients-table {
   width: 100%;
   min-width: 960px;
+  height: auto;
   border-collapse: collapse;
   text-align: left;
   table-layout: auto;
@@ -158,7 +156,12 @@
 }
 
 .col-concern {
-  width: 18%;
+  width: 17%;
+}
+
+.col-date {
+  width: 11%;
+  white-space: nowrap;
 }
 
 .col-status {

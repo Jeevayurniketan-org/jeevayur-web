@@ -30,49 +30,30 @@
   z-index: 0;
 }
 
-.not-found-card {
+.not-found-hero {
   position: relative;
   z-index: 1;
-  max-width: 600px;
+  max-width: 560px;
   width: 100%;
-  background: var(--surface-color, #FFFFFF);
-  border: 1px solid var(--border-color, #E2E8DE);
-  border-radius: 24px;
-  padding: 44px 36px 32px;
+  padding: 24px 16px;
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  box-shadow: 0 16px 40px -8px rgba(15, 34, 25, 0.07), 0 2px 6px rgba(0, 0, 0, 0.02);
   box-sizing: border-box;
-}
-
-.not-found-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 5px 14px;
-  background: rgba(27, 107, 80, 0.08);
-  border: 1px solid rgba(27, 107, 80, 0.16);
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--primary-green, #1B6B50);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 14px;
 }
 
 .not-found-code {
   font-family: var(--font-serif, 'Playfair Display', Georgia, serif);
-  font-size: clamp(4.5rem, 9vw, 6.25rem);
+  font-size: clamp(6.5rem, 16vw, 11rem);
   font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
   background: linear-gradient(135deg, #1B6B50 15%, #2E9D77 55%, #C98D3B 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   user-select: none;
-  margin-bottom: 10px;
+  margin-bottom: 16px;
 }
 
 .not-found-title {

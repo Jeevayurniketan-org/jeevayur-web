@@ -101,9 +101,9 @@ export const ServicesPage: React.FC = React.memo(() => {
             {loading ? (
               <div className="treatments-images-section" role="status" aria-label="Loading treatments">
                 <div className="treatments-section-title-wrap">
-                  <h2 className="treatments-section-title">Treatments &amp; Therapies</h2>
+                  <h2 className="treatments-section-title">Treatment Gallery</h2>
                   <p className="treatments-section-subtitle">
-                    Select a treatment to view full clinical details below.
+                    Explore photos from our clinical treatments and therapies.
                   </p>
                 </div>
                 <div className="treatments-images-grid">
@@ -115,8 +115,8 @@ export const ServicesPage: React.FC = React.memo(() => {
             ) : services.length === 0 ? (
               <div className="treatments-empty-state">
                 <Leaf size={40} className="treatments-empty-icon" />
-                <h3>No treatments available</h3>
-                <p>New treatments and clinical therapies will be updated shortly.</p>
+                <h3>No treatment gallery photos yet</h3>
+                <p>Treatment gallery photos will be updated shortly.</p>
               </div>
             ) : filteredServices.length === 0 ? (
               <div className="treatments-empty-state">
@@ -136,9 +136,9 @@ export const ServicesPage: React.FC = React.memo(() => {
               <>
                 <div className="treatments-images-section">
                   <div className="treatments-section-title-wrap">
-                    <h2 className="treatments-section-title">Treatments &amp; Therapies</h2>
+                    <h2 className="treatments-section-title">Treatment Gallery</h2>
                     <p className="treatments-section-subtitle">
-                      Select a treatment to view full clinical details below.
+                      Explore photos from our clinical treatments and therapies.
                     </p>
                   </div>
 

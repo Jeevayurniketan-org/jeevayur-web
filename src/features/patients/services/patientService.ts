@@ -23,8 +23,8 @@ export const INITIAL_PATIENTS: Patient[] = [
 ];
 
 function normalizeStatus(status: string): PatientStatus {
-  const lower = status?.toLowerCase() || '';
-  if (lower.includes('complete') || lower.includes('recovered')) return 'Completed';
+  const lower = status?.trim().toLowerCase() || '';
+  if (lower === 'completed' || lower === 'recovered') return 'Completed';
   return 'Uncompleted';
 }
 
@@ -46,6 +46,7 @@ function mapApiPatient(p: ApiPatient): Patient {
     gender: p.gender || undefined,
     condition: p.condition || undefined,
     source: isWebsite ? 'website' : 'doctor',
+    createdAt: p.createdAt,
   };
 }
 

@@ -1,5 +1,5 @@
 .services-section {
-  padding: 100px 5%;
+  padding: 72px 5% 40px;
   position: relative;
 }
 
@@ -10,7 +10,11 @@
 /* Header */
 .services-header {
   max-width: 760px;
-  margin: 0 auto 52px;
+  margin: 0 auto 32px;
+}
+
+.services-header:last-child {
+  margin-bottom: 0;
 }
 
 .services-header__badge-wrap {
