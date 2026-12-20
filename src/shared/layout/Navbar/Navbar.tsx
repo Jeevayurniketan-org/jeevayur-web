@@ -59,7 +59,10 @@ export const Navbar: React.FC = React.memo(() => {
 
   return (
     <>
-      <header className={`navbar-wrapper ${isSolid ? 'scrolled' : 'transparent-top'}`}>
+      <motion.header
+        layoutRoot
+        className={`navbar-wrapper ${isSolid ? 'scrolled' : 'transparent-top'}`}
+      >
         <nav className="navbar" aria-label="Primary Navigation">
           <div className="navbar-brand-section">
             <BrandLogo linkTo={ROUTES.HOME} showDivider={false} size="md" />
@@ -153,7 +156,7 @@ export const Navbar: React.FC = React.memo(() => {
             </button>
           </div>
         </nav>
-      </header>
+      </motion.header>
 
       {isMobileMenuOpen && (
         <div className="mobile-menu-backdrop" onClick={() => setIsMobileMenuOpen(false)}>
