@@ -1,9 +1,9 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { LazyMotion, domAnimation, m } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import heroFlatlayExact from '@/assets/hero_flatlay_exact.png';
 import { Calendar } from 'lucide-react';
-import { BookAppointmentModal } from '@/shared/components/BookAppointmentModal';
 import { useInitialLoading } from '@/shared/ui/LoadingScreen';
 import './HeroSection.css';
 
@@ -44,7 +44,7 @@ const imageSlideFromRightVariants: Variants = {
 };
 
 export const HeroSection: React.FC = React.memo(() => {
-  const [isBookingOpen, setIsBookingOpen] = React.useState(false);
+  const navigate = useNavigate();
   const { isInitialLoading } = useInitialLoading();
   const animationState = isInitialLoading ? 'hidden' : 'visible';
 
@@ -82,7 +82,7 @@ export const HeroSection: React.FC = React.memo(() => {
                 <button
                   type="button"
                   className="hero-exact-btn-shop"
-                  onClick={() => setIsBookingOpen(true)}
+                  onClick={() => navigate('/contact')}
                 >
                   <Calendar size={16} className="btn-icon" />
                   <span>BOOK CONSULTATION</span>
@@ -115,12 +115,6 @@ export const HeroSection: React.FC = React.memo(() => {
           </div>
 
         </div>
-
-        {/* Modal Dialog */}
-        <BookAppointmentModal
-          isOpen={isBookingOpen}
-          onClose={() => setIsBookingOpen(false)}
-        />
 
         {/* Exact Organic Wave Divider Transition into Category Circles */}
         <div className="hero-exact-wave" aria-hidden="true">
