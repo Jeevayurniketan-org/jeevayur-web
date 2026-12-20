@@ -12,4 +12,5 @@ export interface Patient {
   condition?: string;
   avatarUrl?: string;
   source?: 'website' | 'doctor';
+  createdAt?: string;
 }

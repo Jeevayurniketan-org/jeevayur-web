@@ -156,7 +156,12 @@
 }
 
 .col-concern {
-  width: 18%;
+  width: 17%;
+}
+
+.col-date {
+  width: 11%;
+  white-space: nowrap;
 }
 
 .col-status {

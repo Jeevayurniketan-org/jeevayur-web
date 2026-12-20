@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import { Eye, Phone, Mail, MapPin, Video, Globe, UserPlus, CheckCircle2, RotateCcw, Loader2 } from 'lucide-react';
+import { Eye, Phone, Mail, MapPin, Video, Globe, UserPlus, CheckCircle2, RotateCcw, Loader2, Calendar } from 'lucide-react';
 import type { Patient } from '../../types';
 import { parsePatientCondition } from '../../utils/patientCondition.utils';
 import { StatusPill } from '@/shared/ui/status-pill';
@@ -129,6 +129,21 @@ export const PatientListItem: React.FC<PatientListItemProps> = React.memo(({
             {parsedCondition.reason || 'General Consultation'}
           </span>
         </div>
+      </td>
+
+      <td className="patient-cell patient-cell--date">
+        <span className="patient-contact-item">
+          <Calendar size={12} className="patient-contact-icon" />
+          <span>
+            {patient.createdAt
+              ? new Date(patient.createdAt).toLocaleDateString('en-IN', {
+                  day: '2-digit',
+                  month: 'short',
+                  year: 'numeric',
+                })
+              : patient.lastVisit || '—'}
+          </span>
+        </span>
       </td>
 
       <td className="patient-cell patient-cell--status">

@@ -46,6 +46,7 @@ function mapApiPatient(p: ApiPatient): Patient {
     gender: p.gender || undefined,
     condition: p.condition || undefined,
     source: isWebsite ? 'website' : 'doctor',
+    createdAt: p.createdAt,
   };
 }
 
