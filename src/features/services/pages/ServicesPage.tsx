@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { Leaf, MessageCircle } from 'lucide-react';
-import { Navbar, Footer } from '@/shared/layout';
+import { Footer } from '@/shared/layout';
 import { BookAppointmentButton } from '@/shared/components/BookAppointmentButton';
 import { CLINIC_CONTACT } from '@/shared/config/clinicContact';
 import { useTreatments } from '../hooks/useTreatments';
@@ -56,7 +56,6 @@ export const ServicesPage: React.FC = React.memo(() => {
 
   return (
     <div className="services-page-shell">
-      <Navbar />
 
       <main className="services-page">
         <header className="treatments-hero-section">

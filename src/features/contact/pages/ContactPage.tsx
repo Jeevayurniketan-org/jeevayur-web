@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Navbar, Footer } from '@/shared/layout';
+import { Footer } from '@/shared/layout';
 import { ContactInfo } from '../components/ContactInfo';
 import { ContactForm } from '../components/ContactForm';
 import './ContactPage.css';
@@ -8,7 +8,6 @@ import './ContactPage.css';
 export const ContactPage: React.FC = React.memo(() => {
   return (
     <div className="contact-page">
-      <Navbar />
 
       <header className="page-hero">
         <div className="page-hero__container">

@@ -97,16 +97,13 @@ export const PatientListItem: React.FC<PatientListItemProps> = React.memo(({
               <Phone size={12} className="patient-contact-icon" />
               <span>{patient.phone}</span>
             </span>
-          ) : (
-            <span className="patient-contact-item patient-contact-item--empty">No phone</span>
-          )}
-          {patient.email ? (
+          ) : patient.email ? (
             <span className="patient-contact-item">
               <Mail size={12} className="patient-contact-icon" />
               <span className="patient-email-text">{patient.email}</span>
             </span>
           ) : (
-            <span className="patient-contact-item patient-contact-item--empty">No email</span>
+            <span className="patient-contact-item patient-contact-item--empty">No contact</span>
           )}
         </div>
       </td>
@@ -119,14 +116,6 @@ export const PatientListItem: React.FC<PatientListItemProps> = React.memo(({
           <span className={`patient-format-pill ${isOnline ? 'patient-format-pill--online' : 'patient-format-pill--offline'}`}>
             {isOnline ? <Video size={11} /> : <MapPin size={11} />}
             <span>{parsedCondition.format || 'Offline'}</span>
-          </span>
-        </div>
-      </td>
-
-      <td className="patient-cell patient-cell--concern">
-        <div className="patient-concern-wrapper" title={parsedCondition.reason || 'General Consultation'}>
-          <span className="patient-concern-text">
-            {parsedCondition.reason || 'General Consultation'}
           </span>
         </div>
       </td>

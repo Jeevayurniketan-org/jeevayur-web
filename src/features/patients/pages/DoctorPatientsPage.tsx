@@ -185,9 +185,8 @@ export const DoctorPatientsPage: React.FC = React.memo(() => {
               <tr>
                 <th className="col-number">#</th>
                 <th className="col-patient">Name</th>
-                <th className="col-contact">Contact Info</th>
+                <th className="col-contact">Contact</th>
                 <th className="col-service">Service &amp; Mode</th>
-                <th className="col-concern">Chief Concern</th>
                 <th className="col-date">Date</th>
                 <th className="col-status">Status</th>
                 <th className="col-actions">Actions</th>
@@ -210,7 +209,7 @@ export const DoctorPatientsPage: React.FC = React.memo(() => {
                 ))
               ) : (
                 <tr>
-                  <td colSpan={8} className="doctor-patients-empty">
+                  <td colSpan={7} className="doctor-patients-empty">
                     No patient records match the current filter criteria.
                   </td>
                 </tr>

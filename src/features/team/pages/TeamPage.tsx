@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Navbar, Footer } from '@/shared/layout';
+import { Footer } from '@/shared/layout';
 import { TeamSection } from '../components/TeamSection';
 import { DrAhalyaSpotlightSection } from '../components/DrAhalyaSpotlightSection';
 import { Card } from '@/shared/ui/card';
@@ -9,7 +9,6 @@ import './TeamPage.css';
 export const TeamPage: React.FC = React.memo(() => {
   return (
     <div className="team-page">
-      <Navbar />
 
       <header className="page-hero">
         <div className="page-hero__container">

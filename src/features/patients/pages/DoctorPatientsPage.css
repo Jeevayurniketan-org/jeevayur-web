@@ -105,7 +105,6 @@
 
 .doctor-patients-table {
   width: 100%;
-  min-width: 960px;
   height: auto;
   border-collapse: collapse;
   text-align: left;
@@ -139,40 +138,64 @@
 }
 
 .col-number {
-  width: 48px;
+  width: 44px;
   text-align: center;
 }
 
 .col-patient {
-  width: 18%;
+  width: 24%;
 }
 
 .col-contact {
-  width: 19%;
+  width: 18%;
 }
 
 .col-service {
-  width: 15%;
-}
-
-.col-concern {
-  width: 17%;
+  width: 18%;
 }
 
 .col-date {
-  width: 11%;
+  width: 12%;
   white-space: nowrap;
 }
 
 .col-status {
-  width: 10%;
+  width: 12%;
 }
 
 .col-actions {
-  width: 185px;
-  min-width: 185px;
+  width: 180px;
+  min-width: 170px;
   text-align: right;
   white-space: nowrap;
+}
+
+@media (max-width: 1120px) {
+  .col-date,
+  .patient-cell--date {
+    display: none;
+  }
+}
+
+@media (max-width: 920px) {
+  .col-contact,
+  .patient-cell--contact {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .col-number,
+  .patient-cell--number,
+  .col-service,
+  .patient-cell--service {
+    display: none;
+  }
+
+  .col-actions {
+    width: auto;
+    min-width: 0;
+  }
 }
 
 .doctor-patients-empty {

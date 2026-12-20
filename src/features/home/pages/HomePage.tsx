@@ -1,5 +1,5 @@
 import React from 'react';
-import { Navbar, Footer } from '@/shared/layout';
+import { Footer } from '@/shared/layout';
 import { HeroSection } from '../components/HeroSection';
 import { CategoryCirclesRail } from '../components/CategoryCirclesRail';
 import { TrustStatsBar } from '../components/TrustStatsBar';
@@ -14,7 +14,6 @@ import './HomePage.css';
 export const HomePage: React.FC = React.memo(() => {
   return (
     <main className="home-page">
-      <Navbar />
       <HeroSection />
       <CategoryCirclesRail />
       <TrustStatsBar />

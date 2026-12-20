@@ -22,7 +22,7 @@ export const LoginForm: React.FC<LoginFormProps> = React.memo(({ onSubmit, isLoa
     resolver: zodResolver(loginSchema),
     mode: 'onChange',
     reValidateMode: 'onChange',
-    defaultValues: { email: '', password: '', rememberMe: false },
+    defaultValues: { email: '', password: '', rememberMe: true },
   });
 
   return (

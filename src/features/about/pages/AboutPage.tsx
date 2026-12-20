@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Navbar, Footer } from '@/shared/layout';
+import { Footer } from '@/shared/layout';
 import { AboutSection } from '../components/AboutSection';
 import { BookAppointmentButton } from '@/shared/components/BookAppointmentButton';
 import { Card } from '@/shared/ui/card';
@@ -12,7 +12,6 @@ export const AboutPage: React.FC = React.memo(() => {
 
   return (
     <div className="about-page">
-      <Navbar />
       
       <header className="page-hero">
         <div className="page-hero__container">
