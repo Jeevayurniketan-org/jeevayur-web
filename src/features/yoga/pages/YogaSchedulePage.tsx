@@ -20,7 +20,7 @@ import { YOGAATHMA_DATA } from '../data/yogaathmaData';
 import { CLINIC_CONTACT } from '@/shared/config/clinicContact';
 import { galleryService } from '@/features/gallery/services/galleryService';
 import type { YogaProgram } from '../data/yogaathmaData';
-import { Navbar, Footer } from '@/shared/layout';
+import { Footer } from '@/shared/layout';
 import type { DayOfWeek, YogaFormat } from '../types/yoga.types';
 import {
   fadeUpVariants,
@@ -146,7 +146,6 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
 
   return (
     <div className="yoga-page-shell">
-      <Navbar />
 
       <main className="yoga-page">
         <header className="yoga-hero-section">

@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion, LayoutGroup } from 'framer-motion';
 import { ROUTES } from '@/shared/config/routes';
 import { BookAppointmentButton } from '@/shared/components/BookAppointmentButton';
 import { ThemeToggle } from '@/shared/ui/ThemeToggle';
@@ -66,32 +66,34 @@ export const Navbar: React.FC = React.memo(() => {
           </div>
 
           <div className="navbar-nav-pill">
-            <ul className="navbar-links">
-              {NAV_LINKS.map((link) => {
-                const isActive =
-                  link.path === ROUTES.HOME
-                    ? location.pathname === ROUTES.HOME
-                    : location.pathname.startsWith(link.path);
+            <LayoutGroup id="navbar-nav">
+              <ul className="navbar-links">
+                {NAV_LINKS.map((link) => {
+                  const isActive =
+                    link.path === ROUTES.HOME
+                      ? location.pathname === ROUTES.HOME
+                      : location.pathname.startsWith(link.path);
 
-                return (
-                  <li key={link.path}>
-                    <Link
-                      to={link.path}
-                      className={`navbar-link-item ${isActive ? 'active-link' : ''}`}
-                    >
-                      {isActive && (
-                        <motion.div
-                          layoutId="navbar-active-pill"
-                          className="navbar-active-indicator"
-                          transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                        />
-                      )}
-                      <span className="navbar-link-text">{link.label}</span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+                  return (
+                    <li key={link.path}>
+                      <Link
+                        to={link.path}
+                        className={`navbar-link-item ${isActive ? 'active-link' : ''}`}
+                      >
+                        {isActive && (
+                          <motion.div
+                            layoutId="navbar-active-pill"
+                            className="navbar-active-indicator"
+                            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                          />
+                        )}
+                        <span className="navbar-link-text">{link.label}</span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </LayoutGroup>
           </div>
 
           <div className="navbar-actions">

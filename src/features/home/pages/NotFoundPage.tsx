@@ -3,7 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Home, ArrowLeft } from 'lucide-react';
 import { ROUTES } from '@/shared/config/routes';
-import { Navbar } from '@/shared/layout';
 import { fadeUpVariants, staggerContainerVariants } from '@/shared/lib/animations';
 import './NotFoundPage.css';
 
@@ -12,7 +11,6 @@ export const NotFoundPage: React.FC = React.memo(() => {
 
   return (
     <div className="not-found-page">
-      <Navbar />
 
       <main className="not-found-content">
         <motion.div

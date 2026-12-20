@@ -2,7 +2,7 @@ import React, { Suspense } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { ROUTES } from '@/shared/config/routes';
 import { LoadingScreen } from '@/shared/ui';
-import { DoctorLayout } from '@/shared/layout';
+import { DoctorLayout, PublicLayout } from '@/shared/layout';
 import { PublicRoute } from './guards/PublicRoute';
 import { PrivateRoute } from './guards/PrivateRoute';
 import { LoginPage } from '@/features/auth/pages/LoginPage';
@@ -28,12 +28,15 @@ export const AppRoutes: React.FC = React.memo(() => {
   return (
     <Suspense fallback={<LoadingScreen fullScreen message="Loading Jeevayurniketan..." />}>
       <Routes>
-        <Route path={ROUTES.HOME} element={<HomePage />} />
-        <Route path={ROUTES.ABOUT} element={<AboutPage />} />
-        <Route path={ROUTES.SERVICES} element={<ServicesPage />} />
-        <Route path={ROUTES.YOGA} element={<YogaSchedulePage />} />
-        <Route path={ROUTES.TEAM} element={<TeamPage />} />
-        <Route path={ROUTES.CONTACT} element={<ContactPage />} />
+        <Route element={<PublicLayout />}>
+          <Route path={ROUTES.HOME} element={<HomePage />} />
+          <Route path={ROUTES.ABOUT} element={<AboutPage />} />
+          <Route path={ROUTES.SERVICES} element={<ServicesPage />} />
+          <Route path={ROUTES.YOGA} element={<YogaSchedulePage />} />
+          <Route path={ROUTES.TEAM} element={<TeamPage />} />
+          <Route path={ROUTES.CONTACT} element={<ContactPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
         <Route path="/gallery" element={<Navigate to={ROUTES.HOME} replace />} />
 
         <Route element={<PublicRoute />}>
@@ -55,7 +58,6 @@ export const AppRoutes: React.FC = React.memo(() => {
         </Route>
 
         <Route path="/dev/loading" element={<LoadingScreen fullScreen />} />
-        <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </Suspense>
   );
