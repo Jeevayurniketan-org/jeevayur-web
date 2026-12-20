@@ -90,7 +90,7 @@ export const ContactForm: React.FC = React.memo(() => {
       gender: 'Male',
       reason: '',
       format: 'offline',
-      language: 'English',
+      language: 'Malayalam',
     },
   });
 
@@ -155,7 +155,7 @@ export const ContactForm: React.FC = React.memo(() => {
       gender: 'Male',
       reason: '',
       format: 'offline',
-      language: 'English',
+      language: 'Malayalam',
     });
   };
 
