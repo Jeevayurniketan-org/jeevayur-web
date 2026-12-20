@@ -193,9 +193,9 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
         <section id="yoga-programs" className="yoga-programs-section">
           <div className="yoga-container">
             <div className="yoga-section-header text-center">
-              <h2 className="yoga-section-heading">Our Yoga Programs</h2>
+              <h2 className="yoga-section-heading">Yoga Gallery</h2>
               <p className="yoga-section-desc">
-                Select a program to view full details and practice structure below.
+                Explore photos from our yoga and mindfulness sessions.
               </p>
             </div>
 
@@ -206,9 +206,9 @@ export const YogaSchedulePage: React.FC = React.memo(() => {
             ) : programs.length === 0 ? (
               <div className="yoga-empty-state-large">
                 <Leaf size={48} className="yoga-empty-icon-large" />
-                <h3 className="yoga-empty-title-large">No Yoga Programs Available</h3>
+                <h3 className="yoga-empty-title-large">No Yoga Gallery Photos Yet</h3>
                 <p className="yoga-empty-desc-large">
-                  There are currently no yoga programs available.
+                  Yoga gallery photos will be updated shortly.
                 </p>
               </div>
             ) : (
