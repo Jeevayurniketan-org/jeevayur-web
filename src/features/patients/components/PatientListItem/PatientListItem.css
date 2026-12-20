@@ -239,8 +239,13 @@
   text-overflow: ellipsis;
 }
 
+.patient-cell--date {
+  white-space: nowrap;
+}
+
 .patient-cell--action {
   text-align: right;
+  white-space: nowrap;
 }
 
 .patient-table-view-btn {

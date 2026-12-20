@@ -45,8 +45,8 @@ export const PatientListItemSkeleton: React.FC<PatientListItemSkeletonProps> = R
               </div>
             </td>
 
-            <td className="patient-cell patient-cell--concern">
-              <div className="patient-skeleton-box skeleton-table-concern" />
+            <td className="patient-cell patient-cell--date">
+              <div className="patient-skeleton-box skeleton-table-phone" />
             </td>
 
             <td className="patient-cell patient-cell--status">
