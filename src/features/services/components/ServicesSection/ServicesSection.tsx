@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { ServiceCard } from '../ServiceCard';
-import { useTreatments } from '../../hooks/useTreatments';
+import type { AyurvedaService } from '../../types';
 import {
   staggerContainerVariants,
   fadeUpVariants,
@@ -10,8 +10,51 @@ import {
 } from '@/shared/lib/animations';
 import './ServicesSection.css';
 
+const CLINICAL_SERVICES: AyurvedaService[] = [
+  {
+    id: 'panchakarma-consultation',
+    title: 'Panchakarma Consultation & Herbal Poultice',
+    description:
+      'Classical Ayurvedic detoxification and warm Kizhi herbal bolus therapy tailored to restore doshic balance and relieve musculoskeletal stiffness.',
+    icon: 'Leaf',
+    categoryTag: 'Panchakarma',
+  },
+  {
+    id: 'swedana-herbal-steam',
+    title: 'Swedana Herbal Steam & Hydrotherapy',
+    description:
+      'Therapeutic medicated steam fomentation designed to open bodily channels, ease joint discomfort, and support deep cellular cleansing.',
+    icon: 'Droplets',
+    categoryTag: 'Detoxification',
+  },
+  {
+    id: 'botanical-herbarium',
+    title: 'Botanical Herbarium & Fresh Decoctions',
+    description:
+      'Individualized Kashayam decoctions and classical herbal formulations prepared from authentic botanicals following clinical Prakriti assessment.',
+    icon: 'Sprout',
+    categoryTag: 'Herbal Medicine',
+  },
+  {
+    id: 'abhyanga-massage',
+    title: 'Abhyanga Full-Body Herbal Massage',
+    description:
+      'Synchronized warm medicated oil therapy to nourish tissues, improve circulation, calm the nervous system, and promote restorative sleep.',
+    icon: 'Heart',
+    categoryTag: 'Rejuvenation',
+  },
+  {
+    id: 'shirodhara-therapy',
+    title: 'Shirodhara Medicated Oil Pouring',
+    description:
+      'Continuous gentle pouring of warm herbalized oil over the forehead to soothe mental fatigue, stress, and nervous system imbalances.',
+    icon: 'Sparkles',
+    categoryTag: 'Neuro-Care',
+  },
+];
+
 export const ServicesSection: React.FC = React.memo(() => {
-  const { services } = useTreatments();
+  const services = CLINICAL_SERVICES;
   const [showAll, setShowAll] = useState(false);
 
   // Show 6 treatments (2 rows of 3) by default, or all when expanded
