@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion, LayoutGroup } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { ROUTES } from '@/shared/config/routes';
 import { BookAppointmentButton } from '@/shared/components/BookAppointmentButton';
 import { ThemeToggle } from '@/shared/ui/ThemeToggle';
@@ -23,6 +23,37 @@ export const Navbar: React.FC = React.memo(() => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const location = useLocation();
   const { isAuthenticated, logout } = useAuth();
+  const linkRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [pillRect, setPillRect] = useState<{ left: number; width: number } | null>(null);
+
+  const activePath = useMemo(() => {
+    const match = NAV_LINKS.find((link) =>
+      link.path === ROUTES.HOME
+        ? location.pathname === ROUTES.HOME
+        : location.pathname.startsWith(link.path)
+    );
+    return match?.path ?? null;
+  }, [location.pathname]);
+
+  const measureActivePill = useCallback(() => {
+    if (!activePath) {
+      setPillRect(null);
+      return;
+    }
+    const el = linkRefs.current[activePath];
+    if (el) {
+      setPillRect({ left: el.offsetLeft, width: el.offsetWidth });
+    }
+  }, [activePath]);
+
+  useLayoutEffect(() => {
+    measureActivePill();
+  }, [measureActivePill]);
+
+  useEffect(() => {
+    window.addEventListener('resize', measureActivePill);
+    return () => window.removeEventListener('resize', measureActivePill);
+  }, [measureActivePill]);
 
   const handleLogout = useCallback(async () => {
     try {
@@ -59,44 +90,41 @@ export const Navbar: React.FC = React.memo(() => {
 
   return (
     <>
-      <motion.header
-        layoutRoot
-        className={`navbar-wrapper ${isSolid ? 'scrolled' : 'transparent-top'}`}
-      >
+      <header className={`navbar-wrapper ${isSolid ? 'scrolled' : 'transparent-top'}`}>
         <nav className="navbar" aria-label="Primary Navigation">
           <div className="navbar-brand-section">
             <BrandLogo linkTo={ROUTES.HOME} showDivider={false} size="md" />
           </div>
 
           <div className="navbar-nav-pill">
-            <LayoutGroup id="navbar-nav">
-              <ul className="navbar-links">
-                {NAV_LINKS.map((link) => {
-                  const isActive =
-                    link.path === ROUTES.HOME
-                      ? location.pathname === ROUTES.HOME
-                      : location.pathname.startsWith(link.path);
+            <ul className="navbar-links">
+              {pillRect && (
+                <motion.div
+                  aria-hidden="true"
+                  className="navbar-active-indicator"
+                  initial={false}
+                  animate={{ x: pillRect.left, width: pillRect.width }}
+                  transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                />
+              )}
+              {NAV_LINKS.map((link) => {
+                const isActive = activePath === link.path;
 
-                  return (
-                    <li key={link.path}>
-                      <Link
-                        to={link.path}
-                        className={`navbar-link-item ${isActive ? 'active-link' : ''}`}
-                      >
-                        {isActive && (
-                          <motion.div
-                            layoutId="navbar-active-pill"
-                            className="navbar-active-indicator"
-                            transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                          />
-                        )}
-                        <span className="navbar-link-text">{link.label}</span>
-                      </Link>
-                    </li>
-                  );
-                })}
-              </ul>
-            </LayoutGroup>
+                return (
+                  <li key={link.path}>
+                    <Link
+                      ref={(el) => {
+                        linkRefs.current[link.path] = el;
+                      }}
+                      to={link.path}
+                      className={`navbar-link-item ${isActive ? 'active-link' : ''}`}
+                    >
+                      <span className="navbar-link-text">{link.label}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </div>
 
           <div className="navbar-actions">
@@ -156,7 +184,7 @@ export const Navbar: React.FC = React.memo(() => {
             </button>
           </div>
         </nav>
-      </motion.header>
+      </header>
 
       {isMobileMenuOpen && (
         <div className="mobile-menu-backdrop" onClick={() => setIsMobileMenuOpen(false)}>
