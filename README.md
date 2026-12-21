@@ -54,8 +54,8 @@ Create `.env` in `jeevayur-web/`:
 
 ```env
 VITE_API_BASE_URL=http://localhost:7000
-VITE_CLINIC_EMAIL=fahadmbasheer@gmail.com
-VITE_CLINIC_PHONE="+91 73567 02775"
+VITE_CLINIC_EMAIL=<clinic-email>
+VITE_CLINIC_PHONE="<clinic-phone>"
 ```
 
-For production (e.g., Vercel), set `VITE_API_BASE_URL` to your deployed backend URL (such as `https://jeevayur-backend.onrender.com` or your VPS API domain).
+For production (e.g., Vercel), set `VITE_API_BASE_URL` to your deployed backend URL (such as `https://your-backend-domain.com`).
