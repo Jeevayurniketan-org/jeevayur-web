@@ -71,21 +71,11 @@ npm run build
 
 ---
 
-## Environment Configuration
+## Configuration & Production Deployment
 
-Configure environment variables in `.env` (local) or in your hosting provider's project settings (e.g., Vercel):
+Runtime settings (backend API base URL and clinic contact details) are configured in your hosting provider's environment settings.
 
-```env
-VITE_API_BASE_URL=<backend-api-url>
-VITE_CLINIC_EMAIL=<clinic-contact-email>
-VITE_CLINIC_PHONE="<clinic-contact-phone>"
-```
-
----
-
-## Production Deployment
-
-1. Set `VITE_API_BASE_URL`, `VITE_CLINIC_EMAIL`, and `VITE_CLINIC_PHONE` in your hosting platform (such as Vercel).
+1. Set the production API URL and clinic contact variables in your hosting platform (such as Vercel).
 2. Build command: `npm run build`
 3. Output directory: `dist`
 4. Ensure `vercel.json` SPA rewrites are active so client-side routes resolve to `index.html`.
