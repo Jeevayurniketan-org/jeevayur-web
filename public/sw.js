@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'jeevayur-v1';
+const CACHE_VERSION = 'jeevayur-v2';
 const STATIC_CACHE = `${CACHE_VERSION}-static`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -6,8 +6,9 @@ const APP_SHELL_URLS = [
   '/',
   '/index.html',
   '/site.webmanifest',
-  '/favicon.svg',
-  '/favicon.png',
+  '/fevicon_rendered.png',
+  '/logo_rendered.png',
+  '/logo_text_rendered.png',
 ];
 
 self.addEventListener('install', (event) => {
@@ -73,7 +74,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (isHashedAsset) {
+  if (isHashedAsset || request.destination === 'image') {
     event.respondWith(
       caches.match(request).then((cached) => {
         if (cached) return cached;

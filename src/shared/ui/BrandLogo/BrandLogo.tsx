@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import feviconSvg from '@/assets/fevicon.svg';
-import logoTextSvg from '@/assets/logo_text.svg';
+import feviconSvg from '@/assets/fevicon_rendered.png';
+import logoTextSvg from '@/assets/logo_text_rendered.png';
 import './BrandLogo.css';
 
 export interface BrandLogoProps {

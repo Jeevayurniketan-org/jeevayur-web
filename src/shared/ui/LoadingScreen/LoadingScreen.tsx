@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useTheme } from '@/shared/context/ThemeContext';
-import logoSvg from '@/assets/logo.svg';
+import logoSvg from '@/assets/logo_rendered.png';
 import './LoadingScreen.css';
 
 export interface LoadingScreenProps {
