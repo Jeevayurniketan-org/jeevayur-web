@@ -84,8 +84,8 @@ export const AddGalleryModal: React.FC<AddGalleryModalProps> = ({
       return;
     }
 
-    if (file.size > 2 * 1024 * 1024) {
-      setError('Image file size must be less than 2MB. Please select a smaller image.');
+    if (file.size >= 1 * 1024 * 1024) {
+      setError('Image file size must be less than 1MB. Please select a smaller image.');
       return;
     }
 
@@ -179,6 +179,11 @@ export const AddGalleryModal: React.FC<AddGalleryModalProps> = ({
 
     if (uploadMode === 'url' && !imageUrl.trim() && !imagePreview.trim()) {
       setError('Please enter an image URL.');
+      return;
+    }
+
+    if (uploadMode === 'file' && selectedFile && selectedFile.size >= 1 * 1024 * 1024) {
+      setError('Image file size must be less than 1MB. Please select a smaller image.');
       return;
     }
 
@@ -363,7 +368,7 @@ export const AddGalleryModal: React.FC<AddGalleryModalProps> = ({
                         Choose an image or drag & drop here
                       </span>
                       <span className="add-gallery-modal__dropzone-hint">
-                        High resolution JPG, PNG, WEBP up to 2MB. Built-in 16:10 cropper included.
+                        High resolution JPG, PNG, WEBP under 1MB. Built-in 16:10 cropper included.
                       </span>
                     </div>
                   )}

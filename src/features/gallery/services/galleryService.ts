@@ -222,8 +222,8 @@ export const galleryService = {
   },
 
   async addItem(data: GalleryFormData): Promise<GalleryItem> {
-    if (data.file && data.file.size > 2 * 1024 * 1024) {
-      throw new Error('Image file size must be less than 2MB.');
+    if (data.file && data.file.size >= 1 * 1024 * 1024) {
+      throw new Error('Image file size must be less than 1MB.');
     }
     try {
       if (data.file) {
@@ -305,8 +305,8 @@ export const galleryService = {
   },
 
   async updateItem(id: string, data: Partial<GalleryFormData>): Promise<GalleryItem> {
-    if (data.file && data.file.size > 2 * 1024 * 1024) {
-      throw new Error('Image file size must be less than 2MB.');
+    if (data.file && data.file.size >= 1 * 1024 * 1024) {
+      throw new Error('Image file size must be less than 1MB.');
     }
     try {
       if (data.file) {
