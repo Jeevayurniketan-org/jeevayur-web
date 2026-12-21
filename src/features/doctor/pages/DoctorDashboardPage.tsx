@@ -4,23 +4,13 @@ import {
   RotateCw,
   UserPlus,
   Inbox,
-  Sparkles,
   CheckCircle2,
   Calendar,
-  Compass,
-  ArrowRight,
-  ShieldCheck,
-  HeartPulse,
-  Sun,
-  Flame,
-  Wind,
-  Moon,
-  Shield,
+  Download,
 } from 'lucide-react';
 import {
   DoctorStats,
   DoctorQuickRequestsDrawer,
-  DoctorTelemetryBar,
   DoctorClinicalInsights,
 } from '../components';
 import {
@@ -152,48 +142,6 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
     };
   }, [patients]);
 
-  const circadianPhase = useMemo(() => {
-    const hour = new Date().getHours();
-    if (hour >= 6 && hour < 10) {
-      return {
-        phase: 'Kapha Synthesis',
-        timeRange: '06:00 - 10:00',
-        focus: 'Vyayama (Therapeutic Movement) & Respiratory Detoxification',
-        icon: Sun,
-      };
-    }
-    if (hour >= 10 && hour < 14) {
-      return {
-        phase: 'Pitta Solar Peak',
-        timeRange: '10:00 - 14:00',
-        focus: 'Optimal Jatharagni (Metabolic Strength) & Active Clinical Formulations',
-        icon: Flame,
-      };
-    }
-    if (hour >= 14 && hour < 18) {
-      return {
-        phase: 'Vata Movement',
-        timeRange: '14:00 - 18:00',
-        focus: 'Nadi Pariksha, Herbal Decoctions & Patient Dosha Reassessment',
-        icon: Wind,
-      };
-    }
-    if (hour >= 18 && hour < 22) {
-      return {
-        phase: 'Kapha Rest & Assimilation',
-        timeRange: '18:00 - 22:00',
-        focus: 'Warm Abhyanga, Light Pathya Ahara & Dosha Equilibrium',
-        icon: Moon,
-      };
-    }
-    return {
-      phase: 'Brahma Muhurta Rejuvenation',
-      timeRange: '22:00 - 06:00',
-      focus: 'Rasayana Cellular Repair, Tissue Regeneration & Deep Sanctuary Rest',
-      icon: Shield,
-    };
-  }, []);
-
   const handleSyncAll = useCallback(async () => {
     setIsSyncing(true);
     try {
@@ -201,7 +149,7 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
         fetchPatients(),
         refreshStats(),
       ]);
-      setSuccessBanner('Clinical dashboard synchronized with Turso Edge database');
+      setSuccessBanner('Dashboard refreshed');
       setTimeout(() => setSuccessBanner(null), 3000);
     } finally {
       setIsSyncing(false);
@@ -342,7 +290,7 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
       options: [
         { value: 'All', label: 'All Statuses' },
         { value: 'Uncompleted', label: 'Active in Care' },
-        { value: 'Completed', label: 'Therapy Concluded' },
+        { value: 'Completed', label: 'Completed' },
       ],
     },
     {
@@ -388,7 +336,7 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
     },
     {
       id: 'completed',
-      label: 'Completed Therapies',
+      label: 'Completed',
       count: completedCount,
       isActive: activeTab === 'completed' || selectedStatus === 'Completed',
       onClick: () => {
@@ -397,8 +345,6 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
       },
     },
   ], [activeTab, selectedStatus, patients.length, uncompletedCount, completedCount]);
-
-  const CircadianIcon = circadianPhase.icon;
 
   return (
     <div className="doctor-dashboard-content">
@@ -416,22 +362,14 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
             <div className="doctor-modern-hero__avatar">
               <span>{doctorInitials}</span>
             </div>
-            <span className="doctor-modern-hero__status-ring" title="Clinical desk active" />
+            <span className="doctor-modern-hero__status-ring" title="Online" />
           </div>
 
           <div className="doctor-modern-hero__details">
             <div className="doctor-modern-hero__meta-pill-row">
-              <span className="doctor-modern-hero__pulse-pill">
-                <span className="doctor-modern-hero__pulse-dot" />
-                <span>Live Sanctuary Feed</span>
-              </span>
               <span className="doctor-modern-hero__date-pill">
                 <Calendar size={12} />
                 <span>{todayFormatted}</span>
-              </span>
-              <span className="doctor-modern-hero__ritu-pill">
-                <Sparkles size={12} />
-                <span>Hemanta Ritu • Vata Pacification</span>
               </span>
             </div>
 
@@ -440,7 +378,7 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
             </h1>
 
             <p className="doctor-modern-hero__subtitle">
-              Ayurvedic Sanctuary Clinical Command Center • Classical Panchakarma, Patient Records & Real-Time Telemetry
+              Overview of patient records, consultation requests, and clinical care.
             </p>
           </div>
         </div>
@@ -451,11 +389,23 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
             className={`doctor-hero-btn doctor-hero-btn--sync ${isSyncing ? 'is-syncing' : ''}`}
             onClick={handleSyncAll}
             disabled={isSyncing}
-            title="Synchronize records with live database"
+            title="Refresh dashboard data"
           >
             <RotateCw size={14} className={isSyncing ? 'spin-icon' : ''} />
-            <span>{isSyncing ? 'Syncing...' : 'Sync Feed'}</span>
+            <span>{isSyncing ? 'Refreshing...' : 'Refresh'}</span>
           </button>
+
+          {patients.length > 0 && (
+            <button
+              type="button"
+              className="doctor-hero-btn doctor-hero-btn--sync"
+              onClick={handleExportCSV}
+              title="Export patient records to CSV"
+            >
+              <Download size={14} />
+              <span>Export CSV</span>
+            </button>
+          )}
 
           <button
             type="button"
@@ -463,7 +413,7 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
             onClick={() => setIsRequestsDrawerOpen(true)}
           >
             <Inbox size={15} />
-            <span>Inbound Triage</span>
+            <span>Requests</span>
             {pendingRequestsCount > 0 && (
               <span className="doctor-hero-btn__badge">{pendingRequestsCount}</span>
             )}
@@ -475,17 +425,10 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
             onClick={() => setIsAddModalOpen(true)}
           >
             <UserPlus size={15} />
-            <span>+ Add Patient</span>
+            <span>Add Patient</span>
           </button>
         </div>
       </div>
-
-      <DoctorTelemetryBar
-        patientCount={patients.length}
-        isSyncing={isSyncing}
-        onSync={handleSyncAll}
-        onExportCSV={handleExportCSV}
-      />
 
       <DoctorStats stats={interactiveStats} loading={statsLoading || isSyncing} />
 
@@ -505,7 +448,7 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
       />
 
       <DoctorSearchFilterStrip
-        searchPlaceholder="Search patients by name, contact, health condition, or service..."
+        searchPlaceholder="Search patients by name, contact, or condition..."
         searchValue={searchQuery}
         onSearchChange={setSearchQuery}
         selectFilters={selectFilters}
@@ -526,53 +469,6 @@ export const DoctorDashboardPage: React.FC = React.memo(() => {
           onAddPatient={() => setIsAddModalOpen(true)}
           updatingPatientId={updatingPatientId}
         />
-
-        <div className="doctor-dinacharya-card doctor-dinacharya-card--horizontal">
-          <div className="doctor-dinacharya-card__header">
-            <div className="doctor-dinacharya-card__icon-wrap">
-              <Compass size={18} />
-            </div>
-            <div>
-              <div className="doctor-dinacharya-card__title-row">
-                <h3 className="doctor-dinacharya-card__title">Ayurvedic Sanctuary Protocols</h3>
-                <span className="doctor-dinacharya-card__phase-chip">
-                  <CircadianIcon size={12} />
-                  <span>{circadianPhase.phase.toUpperCase()} · {circadianPhase.timeRange}</span>
-                </span>
-              </div>
-              <span className="doctor-dinacharya-card__sub">{circadianPhase.focus}</span>
-            </div>
-          </div>
-
-          <div className="doctor-dinacharya-card__body doctor-dinacharya-card__body--grid">
-            <div className="doctor-dinacharya-item">
-              <ShieldCheck size={14} className="doctor-dinacharya-item__icon" />
-              <div>
-                <strong>Dosha Assessment Focus</strong>
-                <p>Screening Vata imbalance, sleep rhythm disturbances, and digestive Agni weakness.</p>
-              </div>
-            </div>
-
-            <div className="doctor-dinacharya-item">
-              <HeartPulse size={14} className="doctor-dinacharya-item__icon" />
-              <div>
-                <strong>Prescription Formulations</strong>
-                <p>Brahmi Thailam Shirodhara, warm Mahanarayan Abhyanga, and customized herbal decoctions.</p>
-              </div>
-            </div>
-          </div>
-
-          <div className="doctor-dinacharya-card__footer">
-            <button
-              type="button"
-              className="doctor-dinacharya-btn"
-              onClick={() => navigate(ROUTES.DOCTOR_YOGA)}
-            >
-              <span>Yoga & Meditation Timetable</span>
-              <ArrowRight size={13} />
-            </button>
-          </div>
-        </div>
       </div>
 
       <DoctorQuickRequestsDrawer

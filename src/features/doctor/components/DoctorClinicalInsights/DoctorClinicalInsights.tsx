@@ -35,9 +35,6 @@ export const DoctorClinicalInsights: React.FC<DoctorClinicalInsightsProps> = Rea
             <Activity size={16} className="doctor-insight-card__icon" />
             <h3 className="doctor-insight-card__title">Dosha Diagnostics Spectrum</h3>
           </div>
-          <span className="doctor-insight-card__badge doctor-insight-card__badge--mono">
-            PRAKRITI_LIVE
-          </span>
         </div>
 
         <div className="doctor-dosha-bar" role="meter" aria-label="Dosha Distribution">
@@ -76,10 +73,6 @@ export const DoctorClinicalInsights: React.FC<DoctorClinicalInsightsProps> = Rea
             <span className="doctor-dosha-name">Kapha (Structural / Fluids)</span>
             <span className="doctor-dosha-value">{doshaMetrics.kapha}%</span>
           </div>
-        </div>
-
-        <div className="doctor-insight-card__note">
-          <span>Seasonal Directives: Vata balancing via warm unctuous therapies recommended.</span>
         </div>
       </div>
 
@@ -144,11 +137,8 @@ export const DoctorClinicalInsights: React.FC<DoctorClinicalInsightsProps> = Rea
         <div className="doctor-insight-card__header">
           <div className="doctor-insight-card__title-box">
             <Sliders size={16} className="doctor-insight-card__icon" />
-            <h3 className="doctor-insight-card__title">Clinical Modalities & Telemetry</h3>
+            <h3 className="doctor-insight-card__title">Care Modalities</h3>
           </div>
-          <span className="doctor-insight-card__badge doctor-insight-card__badge--mono">
-            GATEWAY_OK
-          </span>
         </div>
 
         <div className="doctor-modality-list">
@@ -181,12 +171,6 @@ export const DoctorClinicalInsights: React.FC<DoctorClinicalInsightsProps> = Rea
               <div className="doctor-modality-fill doctor-modality-fill--orange" style={{ width: '8%' }} />
             </div>
           </div>
-        </div>
-
-        <div className="doctor-telemetry-chips">
-          <span className="doctor-telemetry-chip">[NADI_CALIBRATED]</span>
-          <span className="doctor-telemetry-chip">[SHIRODHARA_OK]</span>
-          <span className="doctor-telemetry-chip">[KIZHI_ACTIVE]</span>
         </div>
       </div>
     </div>

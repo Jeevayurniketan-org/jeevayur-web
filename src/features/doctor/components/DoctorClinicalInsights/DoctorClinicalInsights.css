@@ -24,8 +24,19 @@
 }
 
 .doctor-insight-card:hover {
-  border-color: #CBD5E1;
+  border-color: var(--primary-green, #1B6B50);
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+[data-theme='dark'] .doctor-insight-card,
+.dark .doctor-insight-card {
+  border-color: var(--border-color, #1D362B);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme='dark'] .doctor-insight-card:hover,
+.dark .doctor-insight-card:hover {
+  border-color: rgba(46, 157, 119, 0.45);
 }
 
 .doctor-insight-card__header {
@@ -80,9 +91,14 @@
   height: 10px;
   border-radius: 999px;
   overflow: hidden;
-  background: #F1F5F9;
+  background: var(--surface-secondary, #F1F5F9);
   gap: 2px;
   margin-bottom: 14px;
+}
+
+[data-theme='dark'] .doctor-dosha-bar,
+.dark .doctor-dosha-bar {
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .doctor-dosha-segment {
@@ -199,9 +215,14 @@
 
 .doctor-velocity-bar {
   height: 7px;
-  background: #F1F5F9;
+  background: var(--surface-secondary, #F1F5F9);
   border-radius: 999px;
   overflow: hidden;
+}
+
+[data-theme='dark'] .doctor-velocity-bar,
+.dark .doctor-velocity-bar {
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .doctor-velocity-fill {
@@ -236,9 +257,15 @@
 }
 
 .doctor-velocity-stat-pill--interactive:hover {
-  background: #EDF2F7;
-  border-color: #CBD5E1;
+  background: var(--primary-green-tint, #EDF6F1);
+  border-color: var(--primary-green, #1B6B50);
   transform: translateY(-1px);
+}
+
+[data-theme='dark'] .doctor-velocity-stat-pill--interactive:hover,
+.dark .doctor-velocity-stat-pill--interactive:hover {
+  background: rgba(46, 157, 119, 0.16);
+  border-color: rgba(46, 157, 119, 0.4);
 }
 
 .doctor-velocity-stat-dot {
@@ -288,9 +315,14 @@
 
 .doctor-modality-progress {
   height: 5px;
-  background: #F1F5F9;
+  background: var(--surface-secondary, #F1F5F9);
   border-radius: 999px;
   overflow: hidden;
+}
+
+[data-theme='dark'] .doctor-modality-progress,
+.dark .doctor-modality-progress {
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .doctor-modality-fill {
