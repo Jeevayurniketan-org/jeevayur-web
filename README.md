@@ -1,61 +1,91 @@
-# Jeevayurniketan Web (Frontend)
+# Jeevayurniketan Web Application
 
-Modern React + TypeScript web application for **Jeevayurniketan Ayurveda & Psychotherapy**, featuring a public clinic website and an authenticated Doctor Portal.
+Production frontend web platform for **Jeevayurniketan Ayurveda & Psychotherapy**, built with React, TypeScript, and Vite. It provides both the public clinic website and a role-protected Doctor Portal for managing patients, consultations, yoga schedules, and media galleries.
 
-## Tech Stack
+---
+
+## Architecture & Tech Stack
 
 - **Framework & Build:** React 19, TypeScript, Vite 8
-- **Routing & State:** `react-router-dom` v7, `@tanstack/react-query` v5 (cached queries with 5-minute `staleTime` & server-side pagination)
+- **Routing & Data Caching:** `react-router-dom` v7, `@tanstack/react-query` v5 (query caching & server-side pagination)
 - **Forms & Validation:** `react-hook-form`, `@hookform/resolvers`, `zod`
-- **UI & Animation:** `framer-motion`, `lenis`, `lucide-react`, `@theme-toggles/react`, `react-easy-crop`
-- **Offline & Asset Caching:** Production Service Worker (`public/sw.js` registered via `src/shared/lib/registerServiceWorker.ts`)
+- **UI & Motion:** `framer-motion`, `lenis`, `lucide-react`, `@theme-toggles/react`, `react-easy-crop`
+- **PWA & Asset Caching:** Production Service Worker (`public/sw.js`, registered via `src/shared/lib/registerServiceWorker.ts`)
 
-## Key Features
+---
+
+## Platform Capabilities
 
 ### Public Website
-- **Home:** Editorial hero section with direct booking navigation, clinical services overview, healing journey, and practitioner spotlight.
-- **Treatments & Yoga:** Clinical gallery views, weekly yoga schedule with day/format filtering, and responsive skeleton loading.
-- **Team & About:** Practitioner profiles and clinic overview.
-- **Consultation Booking (`/contact`):** Validated appointment booking form (Ayurveda & Yoga) with confirmation modal and Malayalam default preferred language.
+- **Home & Clinical Overview:** Clinic introduction, core Ayurvedic clinical services, healing journey, and practitioner spotlight.
+- **Treatments & Yoga:** Treatment gallery, weekly yoga timetable with day/format filters, and responsive loading states.
+- **Team & About:** Practitioner profiles and clinical philosophy.
+- **Online Appointment Booking (`/contact`):** Validated consultation booking flow for Ayurveda and Yoga with confirmation summary.
 
 ### Doctor Portal (`/doctor`)
-- **Dashboard:** Clinic metrics, active sessions, and quick navigation.
-- **Appointments & Requests:** View, accept/complete, and inspect patient consultation requests.
-- **Patient Records:** Searchable, filterable, paginated patient table with responsive modal details and status updates.
-- **Yoga Schedule & Gallery Management:** Create, edit, crop/upload, and delete yoga sessions and gallery items.
-- **Settings & Sessions:** Profile management, active login sessions, and social links configuration.
+- **Dashboard:** Clinic statistics, active login sessions, and quick actions.
+- **Consultation Requests:** Review incoming booking requests and update approval/completion status.
+- **Patient Records:** Searchable, filterable, paginated patient directory with detail modal and status management.
+- **Yoga Schedule & Gallery:** Create, edit, crop/upload images, and manage yoga sessions and gallery items.
+- **Settings:** Profile management, active session revocation, and clinic social links.
 
-## Project Structure
+---
+
+## Repository Structure
 
 ```text
-public/
-├── sw.js               # Production service worker (network-first HTML, cached Vite assets)
-└── site.webmanifest    # Web app manifest
-src/
-├── app/                # App root, React Query setup, routes (AppRoutes, lazy pages, guards)
-├── assets/             # Local images, logos, icons
-├── features/           # Feature modules (about, auth, contact, doctor, gallery, home, patients, requests, services, team, yoga)
-└── shared/             # Shared UI components, layouts (PublicLayout, DoctorLayout, Navbar, Footer), API client, hooks
+├── public/
+│   ├── sw.js                 # Production service worker (network-first HTML, cached hashed assets)
+│   └── site.webmanifest      # Web application manifest
+└── src/
+    ├── app/                  # Application root, QueryClient provider, routes & auth guards
+    ├── assets/               # Static imagery, brand logos, and icons
+    ├── features/             # Domain modules (about, auth, contact, doctor, gallery, home, patients, requests, services, team, yoga)
+    └── shared/               # Reusable UI components, layouts (PublicLayout, DoctorLayout, Navbar, Footer), API client, hooks
 ```
 
-## Scripts
+---
+
+## Prerequisites
+
+- **Node.js** v20 or later & **npm**
+- Running instance of `jeevayur-backend`
+
+---
+
+## Installation & Build
 
 ```bash
-npm install      # Install dependencies
-npm run dev      # Start Vite dev server on port 5170
-npm run build    # Type-check (tsc -b) and build production bundle to dist/
-npm run preview  # Preview production build locally
-npm run lint     # Run ESLint
+npm install
+npm run build
 ```
 
-## Environment Variables
+### Available Scripts
 
-Create `.env` in `jeevayur-web/`:
+| Command | Description |
+| :--- | :--- |
+| `npm run build` | Type-checks (`tsc -b`) and builds the production bundle into `dist/` |
+| `npm run preview` | Serves the production `dist/` bundle locally |
+| `npm run lint` | Runs ESLint across the codebase |
+| `npm run dev` | Starts the local development server on port `5170` |
+
+---
+
+## Environment Configuration
+
+Configure environment variables in `.env` (local) or in your hosting provider's project settings (e.g., Vercel):
 
 ```env
-VITE_API_BASE_URL=http://localhost:7000
-VITE_CLINIC_EMAIL=<clinic-email>
-VITE_CLINIC_PHONE="<clinic-phone>"
+VITE_API_BASE_URL=<backend-api-url>
+VITE_CLINIC_EMAIL=<clinic-contact-email>
+VITE_CLINIC_PHONE="<clinic-contact-phone>"
 ```
 
-For production (e.g., Vercel), set `VITE_API_BASE_URL` to your deployed backend URL (such as `https://your-backend-domain.com`).
+---
+
+## Production Deployment
+
+1. Set `VITE_API_BASE_URL`, `VITE_CLINIC_EMAIL`, and `VITE_CLINIC_PHONE` in your hosting platform (such as Vercel).
+2. Build command: `npm run build`
+3. Output directory: `dist`
+4. Ensure `vercel.json` SPA rewrites are active so client-side routes resolve to `index.html`.
