@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import cupImg from '@/assets/cup.jpg';
+import cupImg from '@/assets/cup.png';
 import { Leaf, Brain, Sparkles, UserCheck, ShieldCheck, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { LazyMotion, domAnimation, m, type Variants } from 'framer-motion';
