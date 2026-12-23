@@ -30,13 +30,13 @@ function normalizeStatus(status: string): PatientStatus {
 
 function mapApiPatient(p: ApiPatient): Patient {
   const isDoctorAdded = Boolean(p.lastVisit?.toLowerCase().includes('doctor'));
-  const resolvedSource: 'website' | 'doctor' =
-    p.source === 'doctor' || p.source === 'website'
+  const resolvedSource: 'website' | 'doctor' = isDoctorAdded
+    ? 'doctor'
+    : p.source === 'doctor' || p.source === 'website'
       ? p.source
-      : !isDoctorAdded &&
-          (Boolean(p.lastVisit && /website|request/i.test(p.lastVisit)) ||
-            Boolean(p.condition && /\((offline|online|in-person|in-clinic|virtual)\)/i.test(p.condition)) ||
-            String(p.id).length > 10)
+      : Boolean(p.lastVisit && /website|request/i.test(p.lastVisit)) ||
+          Boolean(p.condition && /\((offline|online|in-person|in-clinic|virtual)\)/i.test(p.condition)) ||
+          String(p.id).length > 10
         ? 'website'
         : 'doctor';
 
