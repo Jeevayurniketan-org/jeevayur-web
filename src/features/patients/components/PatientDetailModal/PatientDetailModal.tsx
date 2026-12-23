@@ -76,9 +76,10 @@ export const PatientDetailModal: React.FC<PatientDetailModalProps> = React.memo(
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="patient-detail-backdrop">
+        <div className="patient-detail-backdrop" data-lenis-prevent>
           <motion.div
             className="patient-detail-modal"
+            data-lenis-prevent
             initial={{ x: '100%', opacity: 0.85 }}
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: '100%', opacity: 0.85 }}
@@ -106,7 +107,7 @@ export const PatientDetailModal: React.FC<PatientDetailModalProps> = React.memo(
                 </button>
               </div>
 
-              <div className="patient-detail-modal__body">
+              <div className="patient-detail-modal__body" data-lenis-prevent>
                 <div className="patient-detail-group">
                   <div className="patient-skeleton-box patient-skeleton-group-title" />
                   <div className="patient-detail-table">
@@ -186,7 +187,7 @@ export const PatientDetailModal: React.FC<PatientDetailModalProps> = React.memo(
                 </button>
               </div>
 
-              <div className="patient-detail-modal__body">
+              <div className="patient-detail-modal__body" data-lenis-prevent>
                 <div className="patient-detail-group">
                   <div className="patient-detail-group__header">
                     <User size={15} />
