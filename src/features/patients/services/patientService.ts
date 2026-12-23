@@ -111,35 +111,13 @@ export const patientService = {
         counts,
       };
     } catch {
-      let filtered = [...inMemoryPatients];
-      if (query?.search && query.search.trim()) {
-        const q = query.search.toLowerCase().trim();
-        filtered = filtered.filter(
-          (p) =>
-            p.name.toLowerCase().includes(q) ||
-            (p.condition && p.condition.toLowerCase().includes(q)) ||
-            (p.phone && p.phone.toLowerCase().includes(q)) ||
-            (p.email && p.email.toLowerCase().includes(q))
-        );
-      }
-      if (query?.status && query.status !== 'All') {
-        filtered = filtered.filter((p) => p.status === query.status);
-      }
-      if (query?.gender && query.gender !== 'All') {
-        filtered = filtered.filter((p) => p.gender === query.gender);
-      }
-      if (query?.source && query.source !== 'All') {
-        filtered = filtered.filter((p) => p.source === query.source);
-      }
-
-      const limit = query?.limit || 50;
       return {
-        patients: filtered.slice(0, limit),
-        total: filtered.length,
+        patients: [],
+        total: 0,
         counts: {
-          all: inMemoryPatients.length,
-          completed: inMemoryPatients.filter((p) => p.status === 'Completed').length,
-          uncompleted: inMemoryPatients.filter((p) => p.status === 'Uncompleted').length,
+          all: 0,
+          completed: 0,
+          uncompleted: 0,
         },
       };
     }
