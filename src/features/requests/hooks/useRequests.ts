@@ -12,12 +12,15 @@ const DEFAULT_COUNTS: RequestCounts = {
 export const useRequests = (query?: RequestFilterQuery) => {
   const queryClient = useQueryClient();
 
-  const { data, isLoading: loading } = useQuery({
+  const { data, isLoading, isFetching } = useQuery({
     queryKey: ['requests', query || {}],
     queryFn: () => requestService.getRequests(query),
     staleTime: 0,
+    gcTime: 0,
     refetchOnMount: 'always',
   });
+
+  const loading = isLoading || isFetching;
 
   const requests = data?.requests ?? [];
   const counts = data?.counts ?? DEFAULT_COUNTS;
