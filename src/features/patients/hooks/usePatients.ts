@@ -10,6 +10,8 @@ export const usePatients = (initialQuery?: PatientFilterQuery) => {
   const { data, isLoading: loading } = useQuery({
     queryKey,
     queryFn: () => patientService.getPatients(initialQuery),
+    staleTime: 0,
+    refetchOnMount: 'always',
   });
 
   const patients = data?.patients ?? [];

@@ -15,6 +15,8 @@ export const useRequests = (query?: RequestFilterQuery) => {
   const { data, isLoading: loading } = useQuery({
     queryKey: ['requests', query || {}],
     queryFn: () => requestService.getRequests(query),
+    staleTime: 0,
+    refetchOnMount: 'always',
   });
 
   const requests = data?.requests ?? [];
@@ -26,13 +28,20 @@ export const useRequests = (query?: RequestFilterQuery) => {
 
   const acceptRequest = useCallback(async (id: string) => {
     const updated = await requestService.acceptRequest(id);
-    await queryClient.invalidateQueries({ queryKey: ['requests'] });
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['requests'] }),
+      queryClient.invalidateQueries({ queryKey: ['patients'] }),
+      queryClient.invalidateQueries({ queryKey: ['doctor', 'stats'] }),
+    ]);
     return updated;
   }, [queryClient]);
 
   const rejectRequest = useCallback(async (id: string, reason?: string) => {
     const updated = await requestService.rejectRequest(id, reason);
-    await queryClient.invalidateQueries({ queryKey: ['requests'] });
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['requests'] }),
+      queryClient.invalidateQueries({ queryKey: ['doctor', 'stats'] }),
+    ]);
     return updated;
   }, [queryClient]);
 
